@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KHANG TIÊN PHONG — Hồ sơ năng lực Kỹ thuật Ô tô, Vận hành Sự kiện (Event Ops), Hệ thống Google Workspace & Cẩm nang làm việc.">
+  <title>KHANG TIÊN PHONG — Portfolio &amp; Cẩm Nang Vận Hành</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Thanh Điều Hướng Tối Giản (Cố định 60fps) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" id="brand-home-link" class="brand-link">
+        <span>KHANG TIÊN PHONG</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav aria-label="Điều hướng chính" class="main-nav">
+        <button type="button" data-nav-target="home" data-scroll-target="hero-section" class="nav-link">
+          Giới thiệu
+        </button>
+        <button type="button" data-nav-target="home" data-scroll-target="projects-section" class="nav-link">
+          Dự án
+        </button>
+        <button type="button" id="nav-handbook-btn" data-nav-target="handbook" class="nav-link">
+          <span>Cẩm nang &amp; Blog</span>
+          <span class="nav-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" data-nav-target="current" data-scroll-target="contact-footer" class="nav-link">
+          Liên hệ
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="main-container">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: HỒ SƠ NĂNG LỰC (Mặc định hiển thị)                -->
+    <!-- ========================================================= -->
+    <div id="view-home" class="view-panel is-visible">
+
+      <!-- Mặt 1: Hero 3 Cột Kiểu Hồ Sơ Biên Tập -->
+      <section id="hero-section" class="section-block">
+        <div class="hero-grid">
+
+          <!-- Cột 1: Khung vòm ảnh đại diện (3:4) -->
+          <div class="portrait-wrapper">
+            <div id="hero-portrait-box" class="arch-portrait-frame">
+              <div class="portrait-monogram">K</div>
+              <span class="portrait-caption">HỒ SƠ CHÂN DUNG</span>
+            </div>
+            <div class="hero-status-row">
+              <span class="status-badge" role="status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>TP. HCM • Sẵn sàng hợp tác</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Cột 2: Định vị chuyên môn & Liên hệ nhanh -->
+          <div class="hero-about-col">
+            <span class="eyebrow-fire">GIỚI THIỆU</span>
+            <h1 class="hero-tagline">
+              Khang Tiên Phong — Biến tư duy kỹ thuật thành những hệ thống vận hành mượt mà.
+            </h1>
+            <p class="body-text-muted">
+              Sinh viên Công nghệ Kỹ thuật Ô tô chuyên sâu về Điều phối Kỹ thuật Sự kiện, chuẩn hóa Runsheet &amp; Cue List, kiến trúc hệ thống Google Workspace và xây dựng ứng dụng web 60fps tinh gọn.
+            </p>
+
+            <div class="quick-contact-box">
+              <div>
+                <span class="quick-contact-label">Zalo trực tiếp</span>
+                <a href="https://zalo.me/0933864533" target="_blank" rel="noopener noreferrer" class="quick-contact-link">
+                  Zalo: 0933 864 533
+                </a>
+              </div>
+              <div>
+                <span class="quick-contact-label">Email công việc</span>
+                <a href="mailto:Tranhoangkhang1108@gmail.com" class="quick-contact-link">
+                  Tranhoangkhang1108@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột 3: Tóm tắt Công cụ, Học vấn & Thực chiến -->
+          <aside class="hero-cv-aside">
+            <div class="cv-block">
+              <h2 class="eyebrow-fire">CÔNG CỤ &amp; HỆ THỐNG</h2>
+              <div class="pill-group">
+                <span class="pill-tag">Google Workspace</span>
+                <span class="pill-tag">Runsheet / Cue List</span>
+                <span class="pill-tag">AI Prompting</span>
+                <span class="pill-tag">Vanilla Web 60fps</span>
+              </div>
+            </div>
+
+            <div class="cv-block">
+              <h2 class="eyebrow-fire">HỌC VẤN</h2>
+              <p class="body-text">
+                Công nghệ Kỹ thuật Ô tô — ĐH Nguyễn Tất Thành (Viện NIIE, 2024–2028)
+              </p>
+            </div>
+
+            <div class="cv-block">
+              <h2 class="eyebrow-fire">KINH NGHIỆM THỰC CHIẾN</h2>
+              <p class="body-text">
+                Project Lead &amp; Event Ops — Chạm Crew (Điều phối 290+ nhân sự/học sinh, chuẩn hóa 4 ban chuyên trách)
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- Mặt 2: Kinh Nghiệm Sự Kiện & Dự Án Cá Nhân -->
+      <section id="projects-section" class="section-block">
+
+        <!-- Phân khu 2A: Kinh Nghiệm & Vận Hành Sự Kiện -->
+        <div class="subsection-block">
+          <div class="section-header">
+            <span class="eyebrow-fire">02A / KINH NGHIỆM THỰC CHIẾN</span>
+            <h2 class="display-title">Kinh Nghiệm &amp; Vận Hành Sự Kiện</h2>
+          </div>
+
+          <!-- Khối Chạm Crew (Render từ portfolio-data.js) -->
+          <div id="cham-crew-block"></div>
+
+          <!-- Lưới 3 Sự Kiện Ngoài & Chứng Nhận .webp -->
+          <div>
+            <div class="subsection-header">
+              <h3 class="card-headline">Sự Kiện Ngoài &amp; Chứng Nhận</h3>
+              <span class="eyebrow-muted">03 HOẠT ĐỘNG TIÊU BIỂU</span>
+            </div>
+            <div id="external-events-grid" class="events-grid-3"></div>
+          </div>
+        </div>
+
+        <!-- Phân khu 2B: Dự Án Cá Nhân & Hệ Sinh Thái Số -->
+        <div>
+          <div class="section-header">
+            <span class="eyebrow-fire">02B / LỘ TRÌNH SẢN PHẨM</span>
+            <h2 class="display-title">Dự Án Cá Nhân &amp; Hệ Sinh Thái Số</h2>
+          </div>
+
+          <div id="personal-roadmap-grid" class="roadmap-grid-2"></div>
+
+          <!-- Thẻ Cầu Nối sang Không Gian Cẩm Nang & Blog -->
+          <div id="bridge-banner-btn" role="button" tabindex="0" class="bridge-banner">
+            <span class="eyebrow-fire">TÀI LIỆU &amp; QUY TRÌNH MỞ RỘNG</span>
+            <p class="bridge-banner-title">
+              Khám phá chi tiết quy trình &amp; ghi chép vận hành tại Cẩm Nang &amp; Blog Thực Chiến ↗
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: CẨM NANG & BLOG (Phòng đọc & lưu trữ riêng biệt)  -->
+    <!-- ========================================================= -->
+    <div id="view-handbook" class="view-panel is-hidden is-fading">
+      <section class="section-block">
+        <div class="handbook-back-row">
+          <button type="button" id="back-to-home-btn" class="btn-outline-sm">
+            ← Quay lại Hồ sơ
+          </button>
+        </div>
+
+        <div class="section-header">
+          <span class="eyebrow-fire">PHÒNG LƯU TRỮ &amp; GHI CHÉP</span>
+          <h1 class="display-title">Cẩm Nang &amp; Ghi Chép Hệ Thống</h1>
+        </div>
+
+        <div class="handbook-toolbar">
+          <label class="search-box">
+            <span class="sr-only">Tìm kiếm bài viết cẩm nang</span>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input id="handbook-search-input" type="search" class="search-input" placeholder="Tìm kiếm quy trình SOP, kỹ thuật...">
+          </label>
+
+          <div id="handbook-filter-pills" class="filter-pills-group" role="group" aria-label="Lọc danh mục cẩm nang">
+            <button type="button" data-category="Tất cả" class="filter-pill is-selected">Tất cả</button>
+            <button type="button" data-category="SOP &amp; Vận hành" class="filter-pill">SOP &amp; Vận hành</button>
+            <button type="button" data-category="Kỹ thuật Ô tô" class="filter-pill">Kỹ thuật Ô tô</button>
+            <button type="button" data-category="Hệ thống &amp; Web" class="filter-pill">Hệ thống &amp; Web</button>
+          </div>
+        </div>
+
+        <div id="handbook-articles-container" class="handbook-container"></div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- Mặt 3: Chân Trang Liên Hệ & CTA (Dùng chung cả 2 View)    -->
+    <!-- ========================================================= -->
+    <footer id="contact-footer" class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-left">
+          <span class="eyebrow-muted">03 / MỘT CUỘC TRÒ CHUYỆN MỚI</span>
+          <h2 class="display-title">
+            Ý tưởng hay thường bắt đầu bằng một lời <em class="footer-italic-fire">chào.</em>
+          </h2>
+          <p class="body-text-muted">
+            Sẵn sàng trao đổi về dự án vận hành sự kiện, chuẩn hóa quy trình Google Workspace hoặc phát triển giao diện web tinh gọn.
+          </p>
+        </div>
+
+        <div class="footer-right">
+          <a href="https://zalo.me/0933864533" target="_blank" rel="noopener noreferrer
