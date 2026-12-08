@@ -169,8 +169,13 @@
       handbookNavBtn.classList.toggle("is-active-nav", targetView === "handbook");
     }
 
+const isTopTarget =
+      !scrollTargetId || scrollTargetId === "top" || scrollTargetId === "hero-section";
+
     if (targetView === currentView) {
-      if (scrollTargetId) {
+      if (isTopTarget) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
         const el = document.getElementById(scrollTargetId);
         if (el) el.scrollIntoView({ behavior: "smooth" });
       }
@@ -191,11 +196,11 @@
       requestAnimationFrame(function () {
         incoming.classList.remove("is-fading");
         incoming.classList.add("is-visible");
-        if (scrollTargetId) {
+        if (isTopTarget) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
           const el = document.getElementById(scrollTargetId);
           if (el) el.scrollIntoView({ behavior: "smooth" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
         }
       });
     }, 350);
