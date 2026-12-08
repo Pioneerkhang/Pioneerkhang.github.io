@@ -125,8 +125,11 @@
     const grid = document.getElementById("external-events-grid");
     if (!grid || !Array.isArray(events)) return;
 
-    grid.innerHTML = events
+grid.innerHTML = events
       .map(function (item) {
+        const teamBadge = item.isChamCrew
+          ? `<span class="pill-tag is-cham-crew">Chạm Crew</span>`
+          : "";
         return `
           <article class="card-standard event-card">
             <div>
@@ -146,6 +149,7 @@
                 </div>
               </div>
               <div class="card-badge-row">
+                ${teamBadge}
                 <span class="pill-tag">${escapeHtml(item.role)}</span>
               </div>
               <h4 class="card-title">${escapeHtml(item.title)}</h4>
@@ -155,7 +159,6 @@
         `;
       })
       .join("");
-  }
 
   // 4. Render Dự Án Cá Nhân & Lộ Trình Hệ Sinh Thái Số
   function renderPersonalRoadmap(items) {
