@@ -10,11 +10,15 @@
   --border-warm: #DCD3C4;
   --ink-charcoal: #1E1B18;
   --ink-muted: #5C554C;
-  --fire-primary: #E11D48;
+--fire-primary: #E11D48;
   --fire-mid: #BE123C;
   --fire-deep: #9F1239;
+  --fire-soft: #FB7185;
   --on-fire: #FCF9F2;
   --solar-amber: #D97706;
+  --navy-anchor: #102A43;
+  --navy-border: #1E3A5F;
+  --navy-pill: #183654;
 
   --font-serif: "Spectral", Georgia, "Times New Roman", serif;
   --radius-sm: 6px;
