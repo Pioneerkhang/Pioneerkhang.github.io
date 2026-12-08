@@ -742,7 +742,16 @@ img {
 }
 
 .card-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 10px;
+}
+
+.pill-tag.is-cham-crew {
+  border-color: var(--fire-primary);
+  background-color: var(--fire-primary);
+  color: var(--on-fire);
 }
 
 /* Personal Roadmap 2-Col Grid */
