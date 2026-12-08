@@ -1,5 +1,5 @@
 // ============================================================================
-// LOGIC ĐIỀU PHỐI GIAO DIỆN — KHANG TIÊN PHONG (60FPS VANILLA JS)
+// LOGIC ĐIỀU PHỐI GIAO DIỆN — KHANG TIÊN PHONG (V1.1.2 STATIC-FIRST • 60FPS)
 // ============================================================================
 
 (function () {
@@ -11,7 +11,6 @@
   let currentView = "home";
   let viewTransitionTimer = null;
 
-  // Escape HTML cơ bản để bảo toàn dữ liệu khi render
   function escapeHtml(str) {
     if (!str) return "";
     return String(str)
@@ -21,191 +20,30 @@
       .replace(/"/g, "&quot;");
   }
 
-  // 1. Nạp ảnh chân dung & thông tin liên hệ động từ PROFILE_CONFIG
-  function initProfileAndContacts() {
-    if (typeof PROFILE_CONFIG === "undefined") return;
-
+  // 1. Tự động nạp ảnh chân dung assets/avatar.webp nếu tồn tại (giữ khung K nếu chưa có)
+  function initPortraitPhoto() {
     const portraitBox = document.getElementById("hero-portrait-box");
-    if (portraitBox && PROFILE_CONFIG.avatarSrc) {
-      const img = document.createElement("img");
-      img.src = PROFILE_CONFIG.avatarSrc;
-      img.alt = "Chân dung Khang Tiên Phong";
-      img.className = "portrait-img";
-      img.loading = "eager";
-      img.onload = function () {
-        portraitBox.innerHTML = "";
-        portraitBox.classList.add("has-photo");
-        portraitBox.appendChild(img);
-      };
-      // Nếu chưa có file assets/avatar.webp, giữ nguyên khung chữ K mặc định
-    }
+    if (!portraitBox) return;
 
-    const fbFooterLink = document.getElementById("footer-facebook-link");
-    if (fbFooterLink) {
-      if (PROFILE_CONFIG.contacts.facebookHref) {
-        fbFooterLink.href = PROFILE_CONFIG.contacts.facebookHref;
-        fbFooterLink.target = "_blank";
-        fbFooterLink.rel = "noopener noreferrer";
-      } else {
-        fbFooterLink.removeAttribute("href");
-        fbFooterLink.classList.add("is-pending");
-      }
-    }
-
-    const ytFooterRow = document.getElementById("footer-youtube-row");
-    if (ytFooterRow && PROFILE_CONFIG.contacts.youtubeHref) {
-      const link = document.createElement("a");
-      link.href = PROFILE_CONFIG.contacts.youtubeHref;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.className = "contact-row";
-      link.innerHTML = `
-        <span class="contact-platform">YouTube</span>
-        <span class="contact-value">Khang Tiên Phong ↗</span>
-      `;
-      ytFooterRow.replaceWith(link);
-    }
+    const img = document.createElement("img");
+    img.src = "assets/avatar.webp";
+    img.alt = "Chân dung Khang Tiên Phong";
+    img.className = "portrait-img";
+    img.loading = "eager";
+    img.onload = function () {
+      portraitBox.innerHTML = "";
+      portraitBox.classList.add("has-photo");
+      portraitBox.appendChild(img);
+    };
   }
 
-  // 2. Render Khối Chạm Crew (Kết quả trước -> Quy trình & Danh sách sự kiện sau)
-  function renderChamCrewBlock(data) {
-    const container = document.getElementById("cham-crew-block");
-    if (!container || !data) return;
-
-    const eventsHtml = data.executedEvents
-      .map(function (ev) {
-        return `<span class="pill-tag">${escapeHtml(ev)}</span>`;
-      })
-      .join("");
-
-    const actionsHtml = data.actions
-      .map(function (act) {
-        const btnClass =
-          act.variant === "primary" ? "btn-fire-primary" : "btn-paper-secondary";
-        if (!act.href) {
-          return `<span class="${btnClass} is-disabled" title="Đang cập nhật đường dẫn">${escapeHtml(act.label)} (Sắp cập nhật)</span>`;
-        }
-        return `<a href="${escapeHtml(act.href)}" target="_blank" rel="noopener noreferrer" class="${btnClass}">${escapeHtml(act.label)}</a>`;
-      })
-      .join("");
-
-    container.innerHTML = `
-      <article class="card-featured">
-        <header class="card-featured-header">
-          <span class="eyebrow-fire">${escapeHtml(data.eyebrow)}</span>
-          <h3 class="card-headline">${escapeHtml(data.title)}</h3>
-          ${data.rolePeriod ? `<p class="meta-subtitle">${escapeHtml(data.rolePeriod)}</p>` : ""}
-        </header>
-
-        <div class="result-highlight-box">
-          <span class="eyebrow-fire">KẾT QUẢ &amp; TÁC ĐỘNG</span>
-          <p class="result-metric-text">${escapeHtml(data.resultMetric)}</p>
-        </div>
-
-        <div class="featured-split-grid">
-          <div class="featured-col-sop">
-            <span class="eyebrow-muted">QUY TRÌNH CHUẨN HÓA</span>
-            <p class="body-text">${escapeHtml(data.sopSummary)}</p>
-          </div>
-          <div class="featured-col-events">
-            <span class="eyebrow-muted">SỰ KIỆN ĐÃ ĐIỀU PHỐI (${data.executedEvents.length})</span>
-            <div class="pill-group">${eventsHtml}</div>
-          </div>
-        </div>
-
-        <footer class="card-featured-footer">
-          ${actionsHtml}
-        </footer>
-      </article>
-    `;
-  }
-
-  // 3. Render Lưới Sự Kiện Ngoài & Khung Chứng Nhận (.webp)
-  function renderExternalEvents(events) {
-    const grid = document.getElementById("external-events-grid");
-    if (!grid || !Array.isArray(events)) return;
-
-    grid.innerHTML = events
-      .map(function (item) {
-        const teamBadge = item.isChamCrew
-          ? `<span class="pill-tag is-cham-crew">Chạm Crew</span>`
-          : "";
-        return `
-          <article class="card-standard event-card">
-            <div>
-              <div class="media-frame-16x9" data-media-id="${escapeHtml(item.id)}">
-                ${
-                  item.imageSrc
-                    ? `<img src="${escapeHtml(item.imageSrc)}" alt="${escapeHtml(item.title)}" class="event-webp-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
-                    : ""
-                }
-                <div class="media-placeholder" style="${item.imageSrc ? "display:none;" : "display:flex;"}">
-                  <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-                    <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/>
-                    <path d="M21 16l-5-5-4 4-3-3-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span class="media-label">${escapeHtml(item.mediaLabel)}</span>
-                </div>
-              </div>
-              <div class="card-badge-row">
-                ${teamBadge}
-                <span class="pill-tag">${escapeHtml(item.role)}</span>
-              </div>
-              <h4 class="card-title">${escapeHtml(item.title)}</h4>
-              <p class="body-text-muted">${escapeHtml(item.impact)}</p>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  // 4. Render Dự Án Cá Nhân & Lộ Trình Hệ Sinh Thái Số
-  function renderPersonalRoadmap(items) {
-    const grid = document.getElementById("personal-roadmap-grid");
-    if (!grid || !Array.isArray(items)) return;
-
-    grid.innerHTML = items
-      .map(function (item) {
-        const dotClass = item.isActive ? "status-dot is-active" : "status-dot is-idle";
-        const actionLink = item.url
-          ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-action-link">Mở hệ thống ↗</a>`
-          : "";
-
-        return `
-          <article class="card-standard roadmap-card">
-            <div>
-              <header class="roadmap-header">
-                <h3 class="card-title">${escapeHtml(item.title)}</h3>
-                <span class="status-pill" role="status">
-                  <span class="${dotClass}" aria-hidden="true"></span>
-                  <span>${escapeHtml(item.status)}</span>
-                </span>
-              </header>
-              <div class="outcome-inset-box">
-                <span class="eyebrow-fire">MỤC TIÊU ĐẦU RA</span>
-                <p class="body-text">${escapeHtml(item.targetOutcome)}</p>
-              </div>
-            </div>
-            <footer class="roadmap-footer">
-              <p class="stage-note">${escapeHtml(item.stageNote)}</p>
-              ${actionLink}
-            </footer>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  // 5. Render Khu Vực Cẩm Nang & Blog (Danh sách + Chế độ đọc toàn văn)
+  // 2. Render Khu Vực Cẩm Nang & Blog (Danh sách + Tìm kiếm + Chế độ đọc toàn văn)
   function renderHandbookPosts() {
     const container = document.getElementById("handbook-articles-container");
     if (!container) return;
 
     const posts = typeof HANDBOOK_POSTS !== "undefined" ? HANDBOOK_POSTS : [];
 
-    // Nếu đang mở đọc chi tiết 1 bài viết
     if (activePostId) {
       const post = posts.find(function (p) {
         return p.id === activePostId;
@@ -245,7 +83,6 @@
       activePostId = null;
     }
 
-    // Lọc danh sách bài viết theo danh mục và từ khóa
     const q = searchQuery.trim().toLowerCase();
     const filtered = posts.filter(function (post) {
       const matchesCat =
@@ -314,7 +151,7 @@
     });
   }
 
-  // 6. Chuyển cảnh mượt 0.35s giữa Hồ sơ (#home) và Cẩm nang (#handbook)
+  // 3. Chuyển cảnh mượt 0.35s giữa Hồ sơ (#home) và Cẩm nang (#handbook)
   function switchView(targetView, scrollTargetId, updateHash) {
     const homeEl = document.getElementById("view-home");
     const handbookEl = document.getElementById("view-handbook");
@@ -364,15 +201,11 @@
     }, 350);
   }
 
-  // 7. Khởi chạy khi DOM sẵn sàng
+  // 4. Khởi chạy khi DOM sẵn sàng
   document.addEventListener("DOMContentLoaded", function () {
-    initProfileAndContacts();
-    if (typeof CHAM_CREW_DATA !== "undefined") renderChamCrewBlock(CHAM_CREW_DATA);
-    if (typeof EXTERNAL_EVENTS_DATA !== "undefined") renderExternalEvents(EXTERNAL_EVENTS_DATA);
-    if (typeof PERSONAL_ROADMAP_DATA !== "undefined") renderPersonalRoadmap(PERSONAL_ROADMAP_DATA);
+    initPortraitPhoto();
     renderHandbookPosts();
 
-    // Điều hướng trên Header
     document.querySelectorAll(".nav-link").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const navTarget = btn.getAttribute("data-nav-target");
@@ -387,7 +220,6 @@
       });
     });
 
-    // Logo thương hiệu -> Về đầu trang chủ
     const brandLink = document.getElementById("brand-home-link");
     if (brandLink) {
       brandLink.addEventListener("click", function (e) {
@@ -397,7 +229,6 @@
       });
     }
 
-    // Thẻ cầu nối ở Mặt 2 -> Mở Cẩm nang & Blog
     const bridgeBanner = document.getElementById("bridge-banner-btn");
     if (bridgeBanner) {
       bridgeBanner.addEventListener("click", function () {
@@ -411,7 +242,6 @@
       });
     }
 
-    // Nút quay lại Hồ sơ trong Cẩm nang
     const backBtn = document.getElementById("back-to-home-btn");
     if (backBtn) {
       backBtn.addEventListener("click", function () {
@@ -420,7 +250,6 @@
       });
     }
 
-    // Tìm kiếm & Lọc danh mục trong Cẩm nang
     const searchInput = document.getElementById("handbook-search-input");
     if (searchInput) {
       searchInput.addEventListener("input", function (e) {
@@ -441,7 +270,6 @@
       });
     });
 
-    // Hỗ trợ mở thẳng link #handbook hoặc bấm nút Back của trình duyệt
     if (window.location.hash === "#handbook") {
       switchView("handbook", null, false);
     }
