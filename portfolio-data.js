@@ -27,13 +27,14 @@ const CHAM_CREW_DATA = {
     "Giảm ~70% thời gian tìm tài liệu & chuẩn hóa điều phối 4 ban chuyên trách cho quy mô 290+ nhân sự/học sinh",
   sopSummary:
     "1. Khảo sát dữ liệu vận hành → 2. Chuẩn hóa cấu trúc Runsheet / Cue List & Master Google Drive → 3. Đóng gói & Bàn giao thực chiến",
-  executedEvents: [
+executedEvents: [
     "Prudential Cultural Day (11/2026)",
     "Vietravel Thưởng Nguyệt Á Đông (09/2026)",
     "B52Hub Esports Offline (07–11/2026)",
     "Beevent (08/2026)",
     "Ngày hội Năm Châu - 290+ học sinh (05/2026)",
-    "Sport Day 2026 (04/2026)"
+    "Sport Day 2026 (04/2026)",
+    "Sự kiện Chạm Crew (30/01/2026)"
   ],
   actions: [
     {
@@ -51,30 +52,49 @@ const CHAM_CREW_DATA = {
 
 const EXTERNAL_EVENTS_DATA = [
   {
-    id: "techcombank-marathon",
-    title: "Techcombank Marathon",
-    role: "Điều phối Luồng VĐV & Hậu cần BOH",
+    id: "cham-crew-300126",
+    title: "Sự kiện Chạm Crew (30/01/2026)",
+    role: "Tổ chức sự kiện",
+    isChamCrew: true,
     impact:
-      "Kiểm soát khu vực Check-in, điểm hỗ trợ kỹ thuật BOH và duy trì luồng vận hành an toàn dưới áp lực thời gian thực.",
-    imageSrc: "assets/event-techcombank.webp",
+      "Trực tiếp lập kế hoạch vận hành, phân công nhân sự và điều phối tổng thể chương trình cùng team Chạm Crew.",
+    imageSrc: "assets/event-chamcrew-300126.webp",
+    mediaLabel: "16:9 • Ảnh sự kiện Chạm Crew (.webp)"
+  },
+  {
+    id: "pinkrun-2025",
+    title: "PinkRun (2025)",
+    role: "Hậu cần & Check-in",
+    impact:
+      "Hỗ trợ công tác hậu cần hiện trường, kiểm soát khu vực Check-in và điều phối luồng người tham gia.",
+    imageSrc: "assets/event-pinkrun-2025.webp",
     mediaLabel: "16:9 • Ảnh / Chứng nhận (.webp)"
   },
   {
-    id: "pinkrun",
-    title: "PinkRun",
-    role: "Hậu cần Kỹ thuật & Check-in",
+    id: "tu-sac-122024",
+    title: "Tự Sắc (12/2024)",
+    role: "Hậu cần & Check-in",
     impact:
-      "Tối ưu tốc độ tiếp nhận người tham gia, giữ trật tự khu vực và phối hợp điều phối điểm tập kết.",
-    imageSrc: "assets/event-pinkrun.webp",
+      "Phụ trách chuẩn bị hậu cần khu vực, đón tiếp và kiểm soát check-in đảm bảo tiến độ chương trình.",
+    imageSrc: "assets/event-tusac-2024.webp",
     mediaLabel: "16:9 • Ảnh / Chứng nhận (.webp)"
   },
   {
-    id: "earth-day-hcmc",
-    title: "Earth Day HCMC",
-    role: "Điều phối Vận hành Cộng đồng",
+    id: "marathon-2024",
+    title: "Techcombank Marathon (2024)",
+    role: "Hậu cần & Check-in",
     impact:
-      "Chuẩn bị vật tư hiện trường từ sáng sớm, quản lý khu vực trải nghiệm và điều phối đúng tiến độ chương trình.",
-    imageSrc: "assets/event-earthday.webp",
+      "Điều phối khu vực Check-in, hỗ trợ hậu cần điểm tiếp sức và duy trì luồng vận động viên an toàn.",
+    imageSrc: "assets/event-marathon-2024.webp",
+    mediaLabel: "16:9 • Ảnh / Chứng nhận (.webp)"
+  },
+  {
+    id: "pinkrun-2024",
+    title: "PinkRun (2024)",
+    role: "Hậu cần & Check-in",
+    impact:
+      "Tham gia hỗ trợ hậu cần, tiếp nhận Check-in và giữ trật tự khu vực tập kết vận động viên.",
+    imageSrc: "assets/event-pinkrun-2024.webp",
     mediaLabel: "16:9 • Ảnh / Chứng nhận (.webp)"
   }
 ];
