@@ -109,6 +109,7 @@ img {
 .section-block {
   padding: 40px 0;
   border-bottom: 1px solid var(--border-warm);
+  scroll-margin-top: 84px;
 }
 
 .subsection-block {
@@ -485,9 +486,24 @@ img {
 /* Column 3: Structured CV Summary */
 .hero-cv-aside {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border: 1px solid var(--navy-border);
+  background-color: var(--navy-anchor);
+  color: var(--on-fire);
   padding: 20px;
+}
+
+.hero-cv-aside .eyebrow-fire {
+  color: var(--fire-soft);
+}
+
+.hero-cv-aside .meta-subtitle {
+  color: rgba(252, 249, 242, 0.8);
+}
+
+.hero-cv-aside .pill-tag {
+  background-color: var(--navy-pill);
+  border-color: var(--navy-border);
+  color: var(--on-fire);
 }
 
 .cv-block {
@@ -503,7 +519,7 @@ img {
 }
 
 .cv-block + .cv-block {
-  border-top: 1px solid var(--border-warm);
+  border-top: 1px solid var(--navy-border);
 }
 
 /* 7. Pills & Action Buttons */
@@ -643,11 +659,24 @@ img {
   margin-bottom: 20px;
 }
 
+.result-highlight-box {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--navy-border);
+  background-color: var(--navy-anchor);
+  color: var(--on-fire);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.result-highlight-box .eyebrow-fire {
+  color: var(--fire-soft);
+}
+
 .result-metric-text {
   font-size: 17px;
   line-height: 1.45;
   font-weight: 700;
-  color: var(--ink-charcoal);
+  color: var(--on-fire);
 }
 
 @media (min-width: 768px) {
@@ -796,22 +825,31 @@ img {
   margin-top: 28px;
   padding: 20px 24px;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-warm);
+  border: 1px solid var(--navy-border);
   border-left: 4px solid var(--fire-primary);
-  background-color: var(--surface-card);
+  background-color: var(--navy-anchor);
+  color: var(--on-fire);
   cursor: pointer;
   transition: border-color var(--transition-fast);
 }
 
 .bridge-banner:hover {
-  border-color: var(--fire-primary);
+  border-color: var(--fire-soft);
+}
+
+.bridge-banner .eyebrow-fire {
+  color: var(--fire-soft);
+}
+
+.bridge-banner .body-text-muted {
+  color: rgba(252, 249, 242, 0.82);
 }
 
 .bridge-banner-title {
   font-size: 18px;
   line-height: 1.4;
   font-weight: 700;
-  color: var(--ink-charcoal);
+  color: var(--on-fire);
 }
 
 @media (min-width: 768px) {
@@ -1007,6 +1045,7 @@ img {
 /* 10. Section 3: Bottom CTA & Contact Footer */
 .site-footer {
   padding: 44px 0 56px;
+  scroll-margin-top: 84px;
 }
 
 @media (min-width: 768px) {
