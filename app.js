@@ -125,7 +125,7 @@
     const grid = document.getElementById("external-events-grid");
     if (!grid || !Array.isArray(events)) return;
 
-grid.innerHTML = events
+    grid.innerHTML = events
       .map(function (item) {
         const teamBadge = item.isChamCrew
           ? `<span class="pill-tag is-cham-crew">Chạm Crew</span>`
@@ -159,6 +159,7 @@ grid.innerHTML = events
         `;
       })
       .join("");
+  }
 
   // 4. Render Dự Án Cá Nhân & Lộ Trình Hệ Sinh Thái Số
   function renderPersonalRoadmap(items) {
