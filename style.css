@@ -1,6 +1,6 @@
 /* ============================================================================
-   STYLE.CSS — KHANG TIÊN PHONG (VINTAGE FIRESTARTER • 60FPS VANILLA CSS)
-   Bảng màu: Giấy kem #F6F1E7 | Mực than #1E1B18 | Lửa đỏ hồng #E11D48
+   STYLE.CSS — KHANG TIÊN PHONG (V1.3.0 SPACING HIERARCHY • 60FPS VANILLA CSS)
+   Bảng màu 60-30-10: Giấy kem #F6F1E7 | Xanh Hải Quân #102A43 | Lửa đỏ hồng #E11D48
    ============================================================================ */
 
 :root {
@@ -10,7 +10,7 @@
   --border-warm: #DCD3C4;
   --ink-charcoal: #1E1B18;
   --ink-muted: #5C554C;
---fire-primary: #E11D48;
+  --fire-primary: #E11D48;
   --fire-mid: #BE123C;
   --fire-deep: #9F1239;
   --fire-soft: #FB7185;
@@ -22,8 +22,8 @@
 
   --font-serif: "Spectral", Georgia, "Times New Roman", serif;
   --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-md: 8px;
+  --radius-lg: 20px;
   --radius-pill: 9999px;
 
   --transition-fast: 150ms ease-out;
@@ -145,7 +145,7 @@ img {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 20px;
+  gap: 12px 24px;
 }
 
 .brand-link {
@@ -182,7 +182,7 @@ img {
 .nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -263,7 +263,7 @@ img {
   line-height: 1.35;
   font-weight: 700;
   color: var(--ink-charcoal);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .body-text {
@@ -310,7 +310,7 @@ img {
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 24px;
 }
 
 @media (min-width: 960px) {
@@ -337,7 +337,7 @@ img {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 16px 16px;
+  border-radius: 999px 999px 20px 20px;
   border: 1.5px solid var(--border-warm);
   background-color: var(--inset-warm);
   display: flex;
@@ -345,7 +345,7 @@ img {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 20px;
+  padding: 24px;
   text-align: center;
 }
 
@@ -399,7 +399,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 14px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
@@ -428,7 +428,7 @@ img {
 .hero-about-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .hero-tagline {
@@ -445,11 +445,11 @@ img {
 }
 
 .quick-contact-box {
-  margin-top: 6px;
+  margin-top: 8px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 16px;
+  padding: 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
@@ -457,7 +457,7 @@ img {
 
 @media (min-width: 560px) {
   .quick-contact-box {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(140px, 1fr) minmax(220px, 1.45fr);
   }
 }
 
@@ -468,7 +468,7 @@ img {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink-muted);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .quick-contact-link {
@@ -483,21 +483,21 @@ img {
   color: var(--fire-mid);
 }
 
-/* Column 3: Structured CV Summary */
+/* Column 3: Structured CV Summary (Prussian Navy Anchor) */
 .hero-cv-aside {
   border-radius: var(--radius-lg);
   border: 1px solid var(--navy-border);
   background-color: var(--navy-anchor);
   color: var(--on-fire);
-  padding: 20px;
+  padding: 24px;
 }
 
 .hero-cv-aside .eyebrow-fire {
   color: var(--fire-soft);
 }
 
-.hero-cv-aside .meta-subtitle {
-  color: rgba(252, 249, 242, 0.8);
+.hero-cv-aside .body-text {
+  color: var(--on-fire);
 }
 
 .hero-cv-aside .pill-tag {
@@ -507,7 +507,7 @@ img {
 }
 
 .cv-block {
-  padding: 14px 0;
+  padding: 16px 0;
 }
 
 .cv-block:first-child {
@@ -527,7 +527,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .pill-tag {
@@ -546,7 +546,7 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 20px;
+  padding: 10px 20px;
   border-radius: var(--radius-pill);
   background: linear-gradient(135deg, var(--fire-primary) 0%, var(--fire-mid) 60%, var(--fire-deep) 100%);
   color: var(--on-fire);
@@ -563,7 +563,7 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 20px;
+  padding: 10px 20px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background-color: var(--bg-paper);
@@ -587,8 +587,8 @@ img {
 .btn-outline-sm {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
+  gap: 8px;
+  padding: 8px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
@@ -619,7 +619,7 @@ img {
 
 /* 8. Section 2: Showcase (Chạm Crew Featured + External Events + Roadmap) */
 .section-header {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .subsection-header {
@@ -628,7 +628,7 @@ img {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 16px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .card-featured {
@@ -636,27 +636,26 @@ img {
   border: 1px solid var(--border-warm);
   border-top: 3px solid var(--fire-primary);
   background-color: var(--surface-card);
-  padding: 22px;
+  padding: 24px;
   margin-bottom: 32px;
 }
 
 @media (min-width: 768px) {
   .card-featured {
-    padding: 30px;
+    padding: 32px;
   }
 }
 
 .card-featured-header {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-.result-highlight-box,
 .outcome-inset-box {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-warm);
   background-color: var(--inset-warm);
-  padding: 16px 18px;
-  margin-bottom: 20px;
+  padding: 16px;
+  margin-bottom: 24px;
 }
 
 .result-highlight-box {
@@ -664,8 +663,8 @@ img {
   border: 1px solid var(--navy-border);
   background-color: var(--navy-anchor);
   color: var(--on-fire);
-  padding: 16px 18px;
-  margin-bottom: 20px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
 }
 
 .result-highlight-box .eyebrow-fire {
@@ -688,21 +687,21 @@ img {
 .featured-split-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
-  padding-top: 20px;
+  gap: 24px;
+  padding-top: 24px;
   border-top: 1px solid var(--border-warm);
 }
 
 @media (min-width: 960px) {
   .featured-split-grid {
     grid-template-columns: 5fr 7fr;
-    gap: 28px;
+    gap: 32px;
   }
 }
 
 .card-featured-footer {
-  margin-top: 22px;
-  padding-top: 18px;
+  margin-top: 24px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-warm);
   display: flex;
   flex-wrap: wrap;
@@ -710,11 +709,11 @@ img {
   gap: 12px;
 }
 
-/* External Events 3-Col Grid */
+/* External Events Grid */
 .events-grid-3 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 24px;
 }
 
 @media (min-width: 768px) {
@@ -730,7 +729,7 @@ img {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
-  padding: 18px;
+  padding: 16px;
 }
 
 .media-frame-16x9 {
@@ -741,7 +740,7 @@ img {
   border: 1px solid var(--border-warm);
   background-color: var(--inset-warm);
   overflow: hidden;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .event-webp-img {
@@ -757,8 +756,8 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 12px;
+  gap: 8px;
+  padding: 16px;
   text-align: center;
   color: var(--ink-muted);
 }
@@ -777,8 +776,8 @@ img {
 .card-badge-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .pill-tag.is-cham-crew {
@@ -791,7 +790,7 @@ img {
 .roadmap-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 24px;
 }
 
 @media (min-width: 768px) {
@@ -806,11 +805,11 @@ img {
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .roadmap-footer {
-  padding-top: 12px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-warm);
 }
 
@@ -820,10 +819,10 @@ img {
   color: var(--ink-muted);
 }
 
-/* Bridge Banner to Handbook */
+/* Bridge Banner to Handbook (Prussian Navy Anchor) */
 .bridge-banner {
-  margin-top: 28px;
-  padding: 20px 24px;
+  margin-top: 32px;
+  padding: 24px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--navy-border);
   border-left: 4px solid var(--fire-primary);
@@ -841,10 +840,6 @@ img {
   color: var(--fire-soft);
 }
 
-.bridge-banner .body-text-muted {
-  color: rgba(252, 249, 242, 0.82);
-}
-
 .bridge-banner-title {
   font-size: 18px;
   line-height: 1.4;
@@ -860,14 +855,14 @@ img {
 
 /* 9. View 2: Cẩm Nang & Blog */
 .handbook-back-row {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .handbook-toolbar {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 @media (min-width: 768px) {
@@ -891,7 +886,7 @@ img {
 
 .search-icon {
   position: absolute;
-  left: 14px;
+  left: 16px;
   top: 50%;
   transform: translateY(-50%);
   width: 18px;
@@ -902,7 +897,7 @@ img {
 
 .search-input {
   width: 100%;
-  padding: 9px 16px 9px 40px;
+  padding: 10px 16px 10px 42px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
@@ -928,7 +923,7 @@ img {
 }
 
 .filter-pill {
-  padding: 7px 16px;
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
@@ -955,7 +950,7 @@ img {
 
 .empty-state-card {
   min-height: 260px;
-  padding: 36px 24px;
+  padding: 32px 24px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
@@ -968,7 +963,7 @@ img {
 
 .empty-state-text {
   max-width: 540px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .handbook-list {
@@ -991,7 +986,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .meta-date {
@@ -1010,13 +1005,13 @@ img {
 
 @media (min-width: 768px) {
   .article-reader-card {
-    padding: 36px;
+    padding: 32px;
   }
 }
 
 .article-reader-header {
-  margin-top: 20px;
-  padding-bottom: 20px;
+  margin-top: 24px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--border-warm);
 }
 
@@ -1044,7 +1039,7 @@ img {
 
 /* 10. Section 3: Bottom CTA & Contact Footer */
 .site-footer {
-  padding: 44px 0 56px;
+  padding: 48px 0 56px;
   scroll-margin-top: 84px;
 }
 
@@ -1071,7 +1066,7 @@ img {
 .footer-left {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .footer-italic-fire {
