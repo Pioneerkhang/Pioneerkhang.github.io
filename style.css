@@ -19,7 +19,14 @@
   --navy-anchor: #102A43;
   --navy-border: #1E3A5F;
   --navy-pill: #183654;
-
+  --cham-midnight: #101A2C;
+  --cham-navy: #11284D;
+  --cham-steel: #264B6F;
+  --cham-bronze: #D5B370;
+  --cham-gold: #D4AF37;
+  --cham-bronze-text: #8C661F;
+  --cham-cream: #F4EFDF;
+   
   --font-serif: "Spectral", Georgia, "Times New Roman", serif;
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -585,6 +592,74 @@ img {
   color: var(--fire-mid);
 }
 
+.btn-cham-primary,
+.btn-cham-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.btn-cham-primary > span,
+.btn-cham-secondary > span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-cham-primary::before,
+.btn-cham-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+
+/* Biến thể 1: Nền Vàng Đồng #D5B370 -> Hover Gradient Navy 3 điểm */
+.btn-cham-primary {
+  border: 1px solid var(--cham-bronze);
+  background-color: var(--cham-bronze);
+  color: var(--cham-midnight);
+}
+
+.btn-cham-primary::before {
+  background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
+}
+
+.btn-cham-primary:hover {
+  border-color: var(--cham-steel);
+  color: var(--cham-cream);
+}
+
+/* Biến thể 2: Chữ Vàng Đồng trên nền Gradient Navy 3 điểm -> Hover Vàng Đồng ánh kim */
+.btn-cham-secondary {
+  border: 1px solid rgba(213, 179, 112, 0.5);
+  background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
+  color: var(--cham-bronze);
+}
+
+.btn-cham-secondary::before {
+  background: linear-gradient(135deg, var(--cham-bronze) 0%, var(--cham-gold) 100%);
+}
+
+.btn-cham-secondary:hover {
+  border-color: var(--cham-bronze);
+  color: var(--cham-midnight);
+}
+
+.btn-cham-primary:hover::before,
+.btn-cham-secondary:hover::before {
+  opacity: 1;
+}
+
 .btn-fire-primary.is-disabled,
 .btn-paper-secondary.is-disabled {
   opacity: 0.6;
@@ -655,6 +730,47 @@ img {
 
 .card-featured-header {
   margin-bottom: 16px;
+}
+
+/* Nhận diện riêng khối Chạm Crew (Xanh Navy 3 điểm & Vàng Đồng Champagne) */
+.card-featured.theme-chamcrew {
+  border-top: 3px solid var(--cham-bronze);
+}
+
+.card-featured.theme-chamcrew .card-featured-header .eyebrow-fire {
+  color: var(--cham-bronze-text);
+}
+
+.card-featured.theme-chamcrew .result-highlight-box {
+  border-color: rgba(213, 179, 112, 0.45);
+  background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
+  color: var(--cham-cream);
+}
+
+.card-featured.theme-chamcrew .result-highlight-box .eyebrow-fire {
+  color: var(--cham-bronze);
+}
+
+.card-featured.theme-chamcrew .result-highlight-box .result-metric-text {
+  color: var(--cham-cream);
+}
+
+.card-featured.theme-chamcrew .system-item-card em {
+  color: var(--cham-bronze-text);
+}
+
+.card-featured.theme-chamcrew .event-date-tag {
+  color: var(--cham-navy);
+}
+
+.card-featured.theme-chamcrew a.btn-post-link {
+  color: var(--cham-midnight);
+}
+
+.card-featured.theme-chamcrew a.btn-post-link:hover {
+  border-color: var(--cham-bronze);
+  background-color: var(--cham-navy);
+  color: var(--cham-bronze);
 }
 
 .outcome-inset-box {
@@ -894,6 +1010,16 @@ a.btn-post-link:hover {
   color: var(--ink-muted);
 }
 
+.card-featured-footer {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-warm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 /* External Events Grid */
 .events-grid-3 {
   display: grid;
@@ -966,9 +1092,9 @@ a.btn-post-link:hover {
 }
 
 .pill-tag.is-cham-crew {
-  border-color: var(--fire-primary);
-  background-color: var(--fire-primary);
-  color: var(--on-fire);
+  border-color: rgba(213, 179, 112, 0.55);
+  background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
+  color: var(--cham-bronze);
 }
 
 /* Personal Roadmap 2-Col Grid */
