@@ -101,7 +101,7 @@ img {
 
 /* 2. Layout Container */
 .main-container {
-  max-width: 1080px;
+  max-width: 80px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -138,7 +138,7 @@ img {
 }
 
 .header-inner {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 16px 24px;
   display: flex;
@@ -457,7 +457,8 @@ img {
 
 @media (min-width: 560px) {
   .quick-contact-box {
-    grid-template-columns: minmax(140px, 1fr) minmax(220px, 1.45fr);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 20px;
   }
 }
 
@@ -475,8 +476,14 @@ img {
   font-size: 14px;
   font-weight: 700;
   color: var(--ink-charcoal);
-  word-break: break-word;
+  overflow-wrap: anywhere;
   transition: color var(--transition-fast);
+}
+
+@media (min-width: 560px) {
+  .quick-contact-link {
+    white-space: nowrap;
+  }
 }
 
 .quick-contact-link:hover {
