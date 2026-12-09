@@ -126,32 +126,57 @@ img {
   border: 0;
 }
 
-/* 2. Layout Container (+10% Scale) */
+/* 2. Layout Container (+10% Scale & Bio-Root Blueprint Rails) */
 .main-container {
+  position: relative;
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 26px;
 }
 
-.section-block {
-  padding: 44px 0;
-  border-bottom: 1px solid rgba(220, 211, 196, 0.65);
-  scroll-margin-top: 86px;
-}
-
-.subsection-block {
-  padding-bottom: 44px;
-  margin-bottom: 44px;
-  border-bottom: 1px solid rgba(220, 211, 196, 0.65);
-}
-
-@media (min-width: 768px) {
-  .section-block {
-    padding: 62px 0;
+@media (min-width: 1024px) {
+  .main-container {
+    padding-top: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221300%22%20height=%22360%22%20viewBox=%220%200%201300%20360%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23C59B27%22%20stroke-width=%221%22%3E%20%3Cline%20x1=%2210%22%20y1=%220%22%20x2=%2210%22%20y2=%22360%22%20stroke-opacity=%220.34%22/%3E%20%3Cpolyline%20points=%2210,56%203,63%203,128%22%20stroke-opacity=%220.42%22/%3E%20%3Crect%20x=%221.5%22%20y=%22128%22%20width=%223%22%20height=%223%22%20stroke-opacity=%220.5%22/%3E%20%3Cpolyline%20points=%2210,185%2019,194%2019,262%2014,267%22%20stroke-opacity=%220.32%22/%3E%20%3Crect%20x=%2212.5%22%20y=%22267%22%20width=%223%22%20height=%223%22%20stroke-opacity=%220.45%22/%3E%20%3Cline%20x1=%226%22%20y1=%2228%22%20x2=%2214%22%20y2=%2228%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%226%22%20y1=%22156%22%20x2=%2214%22%20y2=%22156%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%226%22%20y1=%22312%22%20x2=%2214%22%20y2=%22312%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%221290%22%20y1=%220%22%20x2=%221290%22%20y2=%22360%22%20stroke-opacity=%220.34%22/%3E%20%3Cpolyline%20points=%221290,84%201297,91%201297,158%22%20stroke-opacity=%220.42%22/%3E%20%3Crect%20x=%221295.5%22%20y=%22158%22%20width=%223%22%20height=%223%22%20stroke-opacity=%220.5%22/%3E%20%3Cpolyline%20points=%221290,210%201281,219%201281,288%201286,293%22%20stroke-opacity=%220.32%22/%3E%20%3Crect%20x=%221284.5%22%20y=%22293%22%20width=%223%22%20height=%223%22%20stroke-opacity=%220.45%22/%3E%20%3Cline%20x1=%221286%22%20y1=%2244%22%20x2=%221294%22%20y2=%2244%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%221286%22%20y1=%22180%22%20x2=%221294%22%20y2=%22180%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%221286%22%20y1=%22332%22%20x2=%221294%22%20y2=%22332%22%20stroke-opacity=%220.4%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: 1300px 360px;
   }
-  .subsection-block {
-    padding-bottom: 52px;
-    margin-bottom: 52px;
+
+  .main-container::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 10px;
+    right: 10px;
+    height: 10px;
+    border-left: 1px solid rgba(197, 155, 39, 0.55);
+    border-right: 1px solid rgba(197, 155, 39, 0.55);
+    background: linear-gradient(
+      to bottom,
+      transparent 4.5px,
+      rgba(197, 155, 39, 0.45) 4.5px,
+      rgba(197, 155, 39, 0.45) 5.5px,
+      transparent 5.5px
+    );
+    pointer-events: none;
+  }
+
+  .main-container::after {
+    content: "1300 mm";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1px 10px;
+    background-color: var(--bg-paper);
+    border: 1px solid rgba(197, 155, 39, 0.45);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #8C661F;
+    pointer-events: none;
   }
 }
 
@@ -1617,4 +1642,67 @@ a.contact-row:hover {
 
 .contact-value.is-italic {
   font-style: italic;
+}
+/* ============================================================================
+   11. Bio-Root Technical Blueprint Callouts & Title Block (V1.4.1 • R1)
+   ============================================================================ */
+#about,
+#projects,
+#contact {
+  position: relative;
+}
+
+#about::before,
+#projects::before,
+#contact::before {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-left: 2px solid var(--fire-primary);
+  border-bottom: 1px solid rgba(225, 29, 72, 0.35);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--fire-primary);
+  pointer-events: none;
+}
+
+#about::before {
+  content: "SEC-01 ──▶";
+}
+
+#projects::before {
+  content: "SEC-02 ──▶";
+}
+
+#contact::before {
+  content: "SEC-03 ──▶";
+}
+
+.site-footer {
+  padding-bottom: 92px;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-bottom: 110px;
+  }
+}
+
+.site-footer::after {
+  content: "DWG: COI-NGUON-141  |  SCALE 1.1:1  |  UNIT: MM";
+  position: absolute;
+  bottom: 22px;
+  right: 0;
+  padding: 5px 12px;
+  border: 1px solid rgba(197, 155, 39, 0.55);
+  background-color: rgba(246, 241, 231, 0.92);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8C661F;
+  pointer-events: none;
 }
