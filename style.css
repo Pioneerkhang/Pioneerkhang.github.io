@@ -1,6 +1,7 @@
 /* ============================================================================
-   STYLE.CSS — KHANG TIÊN PHONG (V1.3.0 SPACING HIERARCHY • 60FPS VANILLA CSS)
-   Bảng màu 60-30-10: Giấy kem #F6F1E7 | Xanh Hải Quân #102A43 | Lửa đỏ hồng #E11D48
+   STYLE.CSS — KHANG TIÊN PHONG (V1.3.7 GLOBAL +25% SCALE & METALLIC • 60FPS)
+   Cá nhân: Giấy kem #F6F1E7 | Lửa hồng #E11D48 -> Than chì rượu #1E1B18/#4C0519
+   Chạm Crew: Vàng kim #F5C518 -> Xanh Navy 3 điểm #101A2C/#11284D/#264B6F
    ============================================================================ */
 
 :root {
@@ -10,30 +11,45 @@
   --border-warm: #DCD3C4;
   --ink-charcoal: #1E1B18;
   --ink-muted: #5C554C;
+
+  /* Nhận diện Khang Tiên Phong (Phương án M1: Lửa hồng <-> Than chì rượu & Hồng san hô) */
+  --fire-light: #FB7185;
   --fire-primary: #E11D48;
   --fire-mid: #BE123C;
   --fire-deep: #9F1239;
-  --fire-soft: #FB7185;
+  --fire-wine-dark: #1E1B18;
+  --fire-wine-mid: #2D141C;
+  --fire-wine-deep: #4C0519;
+  --fire-coral-glow: #FDA4AF;
   --on-fire: #FCF9F2;
   --solar-amber: #D97706;
+
+  /* Khối neo mặc định */
   --navy-anchor: #102A43;
   --navy-border: #1E3A5F;
   --navy-pill: #183654;
+
+  /* Nhận diện Chạm Crew (Chuẩn V3.3.17: Vàng kim <-> Xanh Navy 3 điểm) */
+  --cham-gold-bright: #FFE066;
+  --cham-gold-vivid: #F5C518;
+  --cham-gold-metal: #D4AF37;
+  --cham-gold-border: #B8860B;
+  --cham-bronze: #D5B370;
+  --cham-bronze-text: #8C661F;
+  --cham-ink-dark: #1C1917;
   --cham-midnight: #101A2C;
   --cham-navy: #11284D;
   --cham-steel: #264B6F;
-  --cham-bronze: #D5B370;
-  --cham-gold: #D4AF37;
-  --cham-bronze-text: #8C661F;
   --cham-cream: #F4EFDF;
-   
+
   --font-serif: "Spectral", Georgia, "Times New Roman", serif;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 20px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 24px;
   --radius-pill: 9999px;
 
-  --transition-fast: 150ms ease-out;
+  --transition-fast: 160ms ease-out;
+  --transition-swap: 350ms ease;
   --transition-view: 350ms ease-in-out;
 }
 
@@ -106,32 +122,32 @@ img {
   border: 0;
 }
 
-/* 2. Layout Container */
+/* 2. Layout Container (+25% Scale) */
 .main-container {
-  max-width: 1180px;
+  max-width: 1460px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 
 .section-block {
-  padding: 40px 0;
+  padding: 48px 0;
   border-bottom: 1px solid var(--border-warm);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
 
 .subsection-block {
-  padding-bottom: 40px;
-  margin-bottom: 40px;
+  padding-bottom: 48px;
+  margin-bottom: 48px;
   border-bottom: 1px solid var(--border-warm);
 }
 
 @media (min-width: 768px) {
   .section-block {
-    padding: 56px 0;
+    padding: 70px 0;
   }
   .subsection-block {
-    padding-bottom: 48px;
-    margin-bottom: 48px;
+    padding-bottom: 60px;
+    margin-bottom: 60px;
   }
 }
 
@@ -145,21 +161,21 @@ img {
 }
 
 .header-inner {
-  max-width: 1180px;
+  max-width: 1460px;
   margin: 0 auto;
-  padding: 16px 24px;
+  padding: 20px 32px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 16px 32px;
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 18px;
+  gap: 10px;
+  font-size: 22.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--ink-charcoal);
@@ -167,13 +183,13 @@ img {
 
 @media (min-width: 768px) {
   .brand-link {
-    font-size: 20px;
+    font-size: 25px;
   }
 }
 
 .brand-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: var(--radius-pill);
   background-color: var(--fire-primary);
   flex-shrink: 0;
@@ -183,19 +199,19 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 24px;
+  gap: 20px 32px;
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 10px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--ink-charcoal);
-  padding: 4px 0;
-  border-bottom: 1.5px solid transparent;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
@@ -206,8 +222,8 @@ img {
 }
 
 .nav-dot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: var(--radius-pill);
   background-color: var(--fire-primary);
 }
@@ -229,29 +245,29 @@ img {
   display: none;
 }
 
-/* 5. Typography Helpers */
+/* 5. Typography Helpers (+25% Scale) */
 .eyebrow-fire {
   display: block;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--fire-mid);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .eyebrow-muted {
   display: block;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .display-title {
-  font-size: 28px;
+  font-size: 35px;
   line-height: 1.22;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -259,57 +275,57 @@ img {
 }
 
 .card-headline {
-  font-size: 21px;
+  font-size: 26px;
   line-height: 1.3;
   font-weight: 700;
   color: var(--ink-charcoal);
 }
 
 .card-title {
-  font-size: 18px;
+  font-size: 22.5px;
   line-height: 1.35;
   font-weight: 700;
   color: var(--ink-charcoal);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .body-text {
-  font-size: 15px;
+  font-size: 18.5px;
   line-height: 1.6;
   font-weight: 600;
   color: var(--ink-charcoal);
 }
 
 .body-text-muted {
-  font-size: 14.5px;
+  font-size: 18px;
   line-height: 1.6;
   font-weight: 600;
   color: var(--ink-muted);
 }
 
 .meta-subtitle {
-  font-size: 13.5px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--ink-muted);
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 @media (min-width: 768px) {
   .eyebrow-fire,
   .eyebrow-muted {
-    font-size: 13px;
+    font-size: 16px;
   }
   .display-title {
-    font-size: 36px;
+    font-size: 45px;
   }
   .card-headline {
-    font-size: 24px;
+    font-size: 30px;
   }
   .card-title {
-    font-size: 20px;
+    font-size: 25px;
   }
   .body-text {
-    font-size: 15.5px;
+    font-size: 19.5px;
   }
 }
 
@@ -317,23 +333,23 @@ img {
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 32px;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 3fr 5fr 4fr;
-    gap: 32px;
+    gap: 40px;
     align-items: start;
   }
 }
 
 .portrait-wrapper {
-  max-width: 280px;
+  max-width: 340px;
   margin: 0 auto;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .portrait-wrapper {
     max-width: none;
     margin: 0;
@@ -344,7 +360,7 @@ img {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 20px 20px;
+  border-radius: 999px 999px 24px 24px;
   border: 1.5px solid var(--border-warm);
   background-color: var(--inset-warm);
   display: flex;
@@ -352,7 +368,7 @@ img {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 24px;
+  padding: 32px;
   text-align: center;
 }
 
@@ -367,22 +383,22 @@ img {
 }
 
 .portrait-monogram {
-  width: 60px;
-  height: 60px;
+  width: 76px;
+  height: 76px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 30px;
   font-weight: 700;
   color: var(--ink-charcoal);
 }
 
 .portrait-caption {
-  margin-top: 12px;
-  font-size: 12px;
+  margin-top: 16px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -390,12 +406,12 @@ img {
 }
 
 .hero-status-row {
-  margin-top: 12px;
+  margin-top: 16px;
   display: flex;
   justify-content: center;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .hero-status-row {
     justify-content: flex-start;
   }
@@ -405,12 +421,12 @@ img {
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  gap: 10px;
+  padding: 8px 18px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
-  font-size: 12.5px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--ink-charcoal);
   white-space: nowrap;
@@ -421,8 +437,8 @@ img {
 }
 
 .status-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: var(--radius-pill);
   background-color: var(--solar-amber);
   flex-shrink: 0;
@@ -435,11 +451,11 @@ img {
 .hero-about-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .hero-tagline {
-  font-size: 22px;
+  font-size: 27.5px;
   line-height: 1.32;
   font-weight: 700;
   color: var(--ink-charcoal);
@@ -447,47 +463,47 @@ img {
 
 @media (min-width: 768px) {
   .hero-tagline {
-    font-size: 26px;
+    font-size: 32.5px;
   }
 }
 
 .quick-contact-box {
-  margin-top: 8px;
+  margin-top: 10px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
-  padding: 16px;
+  gap: 20px;
+  padding: 20px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
 }
 
-@media (min-width: 560px) {
+@media (min-width: 680px) {
   .quick-contact-box {
     grid-template-columns: auto minmax(0, 1fr);
-    gap: 20px;
+    gap: 24px;
   }
 }
 
 .quick-contact-label {
   display: block;
-  font-size: 11.5px;
+  font-size: 14.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink-muted);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .quick-contact-link {
-  font-size: 14px;
+  font-size: 17.5px;
   font-weight: 700;
   color: var(--ink-charcoal);
   overflow-wrap: anywhere;
   transition: color var(--transition-fast);
 }
 
-@media (min-width: 560px) {
+@media (min-width: 680px) {
   .quick-contact-link {
     white-space: nowrap;
   }
@@ -503,11 +519,11 @@ img {
   border: 1px solid var(--navy-border);
   background-color: var(--navy-anchor);
   color: var(--on-fire);
-  padding: 24px;
+  padding: 30px;
 }
 
 .hero-cv-aside .eyebrow-fire {
-  color: var(--fire-soft);
+  color: var(--fire-light);
 }
 
 .hero-cv-aside .body-text {
@@ -521,7 +537,7 @@ img {
 }
 
 .cv-block {
-  padding: 16px 0;
+  padding: 20px 0;
 }
 
 .cv-block:first-child {
@@ -536,75 +552,142 @@ img {
   border-top: 1px solid var(--navy-border);
 }
 
-/* 7. Pills & Action Buttons */
+/* 7. Pills, Metallic Sheen & Action Buttons (+25% Scale) */
 .pill-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 10px;
+  margin-top: 10px;
 }
 
 .pill-tag {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
+  padding: 6px 15px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background-color: var(--inset-warm);
-  font-size: 12.5px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--ink-charcoal);
 }
 
-.btn-fire-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 20px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--fire-primary) 0%, var(--fire-mid) 60%, var(--fire-deep) 100%);
-  color: var(--on-fire);
-  font-size: 13px;
-  font-weight: 700;
-  transition: opacity var(--transition-fast);
-}
-
-.btn-fire-primary:hover {
-  opacity: 0.9;
-}
-
-.btn-paper-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 20px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
-  background-color: var(--bg-paper);
-  color: var(--ink-charcoal);
-  font-size: 13px;
-  font-weight: 700;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
-}
-
-.btn-paper-secondary:hover {
-  border-color: var(--fire-primary);
-  color: var(--fire-mid);
-}
-
-.btn-cham-primary,
-.btn-cham-secondary {
+/* Hiệu ứng phản xạ ánh sáng kim loại trích xuất từ Chạm v3.3.17 */
+.metallic-sheen {
   position: relative;
+  overflow: hidden;
+}
+
+.metallic-sheen::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 65%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.08) 65%,
+    transparent 100%
+  );
+  transform: rotate(22deg);
+  transition: left 1s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.metallic-sheen:hover::after {
+  left: 155%;
+}
+
+/* Nút Hành Động Cá Nhân — Phương án M1 (Đỏ Lửa Hồng -> Than Chì Rượu & Hồng San Hô) */
+.btn-fire-primary {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 13px 26px;
   border-radius: var(--radius-pill);
-  font-size: 13px;
+  border: 1.5px solid var(--fire-deep);
+  background: linear-gradient(135deg, var(--fire-light) 0%, var(--fire-primary) 55%, var(--fire-deep) 100%);
+  color: var(--on-fire);
+  font-size: 16.5px;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: color var(--transition-swap), border-color var(--transition-swap), transform var(--transition-fast);
+}
+
+.btn-fire-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--fire-wine-dark) 0%, var(--fire-wine-mid) 55%, var(--fire-wine-deep) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-swap);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.btn-fire-primary > span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-fire-primary:hover {
+  border-color: var(--fire-light);
+  color: var(--fire-coral-glow);
+  transform: translateY(-2px);
+}
+
+.btn-fire-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-fire-primary:active {
+  transform: scale(0.95);
+}
+
+/* Cả 2 Nút Chạm Crew — Chuẩn V3.3.17 (Vàng Kim #F5C518 -> Xanh Navy 3 điểm + Chữ Vàng) */
+.btn-cham-primary,
+.btn-cham-secondary {
+  position: relative;
   overflow: hidden;
-  transition: color 0.35s ease, border-color 0.35s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--cham-gold-border);
+  background: linear-gradient(135deg, var(--cham-gold-bright) 0%, var(--cham-gold-vivid) 55%, var(--cham-gold-metal) 100%);
+  color: var(--cham-ink-dark);
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: color var(--transition-swap), border-color var(--transition-swap), transform var(--transition-fast);
+}
+
+.btn-cham-primary::before,
+.btn-cham-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-swap);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .btn-cham-primary > span,
@@ -613,51 +696,40 @@ img {
   z-index: 1;
 }
 
-.btn-cham-primary::before,
-.btn-cham-secondary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  z-index: 0;
-}
-
-/* Biến thể 1: Nền Vàng Đồng #D5B370 -> Hover Gradient Navy 3 điểm */
-.btn-cham-primary {
-  border: 1px solid var(--cham-bronze);
-  background-color: var(--cham-bronze);
-  color: var(--cham-midnight);
-}
-
-.btn-cham-primary::before {
-  background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
-}
-
-.btn-cham-primary:hover {
-  border-color: var(--cham-steel);
-  color: var(--cham-cream);
-}
-
-/* Biến thể 2: Chữ Vàng Đồng trên nền Gradient Navy 3 điểm -> Hover Vàng Đồng ánh kim */
-.btn-cham-secondary {
-  border: 1px solid rgba(213, 179, 112, 0.5);
-  background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
-  color: var(--cham-bronze);
-}
-
-.btn-cham-secondary::before {
-  background: linear-gradient(135deg, var(--cham-bronze) 0%, var(--cham-gold) 100%);
-}
-
+.btn-cham-primary:hover,
 .btn-cham-secondary:hover {
-  border-color: var(--cham-bronze);
-  color: var(--cham-midnight);
+  border-color: var(--cham-gold-vivid);
+  color: var(--cham-gold-vivid);
+  transform: translateY(-2px);
 }
 
 .btn-cham-primary:hover::before,
 .btn-cham-secondary:hover::before {
   opacity: 1;
+}
+
+.btn-cham-primary:active,
+.btn-cham-secondary:active {
+  transform: scale(0.95);
+}
+
+.btn-paper-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-warm);
+  background-color: var(--bg-paper);
+  color: var(--ink-charcoal);
+  font-size: 16.5px;
+  font-weight: 700;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-paper-secondary:hover {
+  border-color: var(--fire-primary);
+  color: var(--fire-mid);
 }
 
 .btn-fire-primary.is-disabled,
@@ -669,12 +741,12 @@ img {
 .btn-outline-sm {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: 10px;
+  padding: 10px 20px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--ink-charcoal);
   transition: border-color var(--transition-fast), color var(--transition-fast);
@@ -687,8 +759,8 @@ img {
 
 .inline-action-link {
   display: inline-block;
-  margin-top: 8px;
-  font-size: 13px;
+  margin-top: 10px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--fire-mid);
   transition: color var(--transition-fast);
@@ -701,7 +773,7 @@ img {
 
 /* 8. Section 2: Showcase (Chạm Crew Featured + External Events + Roadmap) */
 .section-header {
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 
 .subsection-header {
@@ -709,32 +781,32 @@ img {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 16px;
+  gap: 10px 20px;
+  margin-bottom: 20px;
 }
 
 .card-featured {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-warm);
-  border-top: 3px solid var(--fire-primary);
+  border-top: 4px solid var(--fire-primary);
   background-color: var(--surface-card);
-  padding: 24px;
-  margin-bottom: 32px;
+  padding: 30px;
+  margin-bottom: 40px;
 }
 
 @media (min-width: 768px) {
   .card-featured {
-    padding: 32px;
+    padding: 40px;
   }
 }
 
 .card-featured-header {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
-/* Nhận diện riêng khối Chạm Crew (Xanh Navy 3 điểm & Vàng Đồng Champagne) */
+/* Nhận diện riêng khối Chạm Crew (Xanh Navy 3 điểm & Vàng Kim / Vàng Đồng) */
 .card-featured.theme-chamcrew {
-  border-top: 3px solid var(--cham-bronze);
+  border-top: 4px solid var(--cham-gold-vivid);
 }
 
 .card-featured.theme-chamcrew .card-featured-header .eyebrow-fire {
@@ -742,13 +814,13 @@ img {
 }
 
 .card-featured.theme-chamcrew .result-highlight-box {
-  border-color: rgba(213, 179, 112, 0.45);
+  border-color: rgba(213, 179, 112, 0.5);
   background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
   color: var(--cham-cream);
 }
 
 .card-featured.theme-chamcrew .result-highlight-box .eyebrow-fire {
-  color: var(--cham-bronze);
+  color: var(--cham-gold-vivid);
 }
 
 .card-featured.theme-chamcrew .result-highlight-box .result-metric-text {
@@ -763,22 +835,12 @@ img {
   color: var(--cham-navy);
 }
 
-.card-featured.theme-chamcrew a.btn-post-link {
-  color: var(--cham-midnight);
-}
-
-.card-featured.theme-chamcrew a.btn-post-link:hover {
-  border-color: var(--cham-bronze);
-  background-color: var(--cham-navy);
-  color: var(--cham-bronze);
-}
-
 .outcome-inset-box {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-warm);
   background-color: var(--inset-warm);
-  padding: 16px;
-  margin-bottom: 24px;
+  padding: 20px;
+  margin-bottom: 30px;
 }
 
 .result-highlight-box {
@@ -786,16 +848,16 @@ img {
   border: 1px solid var(--navy-border);
   background-color: var(--navy-anchor);
   color: var(--on-fire);
-  padding: 16px 20px;
-  margin-bottom: 24px;
+  padding: 20px 26px;
+  margin-bottom: 30px;
 }
 
 .result-highlight-box .eyebrow-fire {
-  color: var(--fire-soft);
+  color: var(--fire-light);
 }
 
 .result-metric-text {
-  font-size: 17px;
+  font-size: 21px;
   line-height: 1.45;
   font-weight: 700;
   color: var(--on-fire);
@@ -803,40 +865,25 @@ img {
 
 @media (min-width: 768px) {
   .result-metric-text {
-    font-size: 19px;
+    font-size: 24px;
   }
 }
 
-.featured-split-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-warm);
-}
-
-@media (min-width: 960px) {
-  .featured-split-grid {
-    grid-template-columns: 5fr 7fr;
-    gap: 32px;
-  }
-}
-
-/* Hệ thống tài liệu 2x2 & Bảng danh mục 17 sự kiện 3 cột (V1.3.4) */
+/* Hệ thống tài liệu 2x2 & Bảng danh mục 17 sự kiện 3 cột (+25% Scale) */
 .featured-stack-section {
-  padding-top: 24px;
+  padding-top: 30px;
   border-top: 1px solid var(--border-warm);
 }
 
 .featured-stack-section + .featured-stack-section {
-  margin-top: 24px;
+  margin-top: 30px;
 }
 
 .system-grid-2x2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 12px;
+  gap: 20px;
+  margin-top: 16px;
 }
 
 @media (min-width: 768px) {
@@ -846,21 +893,21 @@ img {
 }
 
 .system-item-card {
-  padding: 16px;
+  padding: 20px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-warm);
   background-color: var(--bg-paper);
-  font-size: 14px;
+  font-size: 17.5px;
   line-height: 1.6;
   color: var(--ink-charcoal);
 }
 
 .system-item-card strong {
   display: block;
-  font-size: 14.5px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--ink-charcoal);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .system-item-card em {
@@ -870,18 +917,18 @@ img {
 }
 
 .event-category-block {
-  margin-top: 20px;
+  margin-top: 26px;
 }
 
 .event-category-block:first-of-type {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .role-group-title {
-  font-size: 14px;
+  font-size: 17.5px;
   font-weight: 700;
   color: var(--ink-charcoal);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .event-list-3col {
@@ -895,8 +942,8 @@ img {
 .event-row-3col {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px 16px;
-  padding: 12px 16px;
+  gap: 10px 20px;
+  padding: 15px 20px;
   align-items: center;
 }
 
@@ -904,17 +951,17 @@ img {
   display: none;
   background-color: var(--inset-warm);
   border-bottom: 1px solid var(--border-warm);
-  font-size: 11.5px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
-@media (min-width: 860px) {
+@media (min-width: 980px) {
   .event-row-header,
   .event-row-3col {
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) 280px;
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr) 370px;
   }
   .event-row-header {
     display: grid;
@@ -930,23 +977,23 @@ img {
 
 .event-col-name {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   align-items: baseline;
-  gap: 4px 12px;
-  font-size: 14px;
+  gap: 6px 14px;
+  font-size: 17.5px;
   font-weight: 700;
   color: var(--ink-charcoal);
 }
 
 .event-date-tag {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--fire-mid);
   white-space: nowrap;
 }
 
 .event-col-role {
-  font-size: 13.5px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--ink-muted);
 }
@@ -961,26 +1008,64 @@ img {
 .event-link-stack {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
 }
 
+/* Nút dẫn bài đăng sự kiện đồng bộ hiệu ứng Metallic + Navy/Vàng của Chạm */
 .btn-post-link {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 8px;
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--border-warm);
   background-color: var(--surface-card);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--ink-charcoal);
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  color: var(--cham-ink-dark);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: color var(--transition-swap), border-color var(--transition-swap), transform var(--transition-fast);
 }
 
-@media (min-width: 860px) {
+a.btn-post-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-swap);
+  z-index: 0;
+  pointer-events: none;
+}
+
+a.btn-post-link::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 65%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.08) 65%,
+    transparent 100%
+  );
+  transform: rotate(22deg);
+  transition: left 1s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (min-width: 980px) {
   .btn-post-link {
     width: 100%;
     white-space: nowrap;
@@ -988,8 +1073,21 @@ img {
 }
 
 a.btn-post-link:hover {
-  border-color: var(--fire-primary);
-  color: var(--fire-mid);
+  border-color: var(--cham-gold-vivid);
+  color: var(--cham-gold-vivid);
+  transform: translateY(-2px);
+}
+
+a.btn-post-link:hover::before {
+  opacity: 1;
+}
+
+a.btn-post-link:hover::after {
+  left: 155%;
+}
+
+a.btn-post-link:active {
+  transform: scale(0.95);
 }
 
 .btn-post-link.is-pending {
@@ -1001,30 +1099,30 @@ a.btn-post-link:hover {
 .pending-chip {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
   background-color: var(--inset-warm);
   border: 1px solid var(--border-warm);
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--ink-muted);
 }
 
 .card-featured-footer {
-  margin-top: 24px;
-  padding-top: 24px;
+  margin-top: 30px;
+  padding-top: 30px;
   border-top: 1px solid var(--border-warm);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
 /* External Events Grid */
 .events-grid-3 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 30px;
 }
 
 @media (min-width: 768px) {
@@ -1040,7 +1138,7 @@ a.btn-post-link:hover {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
-  padding: 16px;
+  padding: 20px;
 }
 
 .media-frame-16x9 {
@@ -1051,7 +1149,7 @@ a.btn-post-link:hover {
   border: 1px solid var(--border-warm);
   background-color: var(--inset-warm);
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .event-webp-img {
@@ -1067,41 +1165,41 @@ a.btn-post-link:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 16px;
+  gap: 10px;
+  padding: 20px;
   text-align: center;
   color: var(--ink-muted);
 }
 
 .icon-svg {
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
 }
 
 .media-label {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .card-badge-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .pill-tag.is-cham-crew {
-  border-color: rgba(213, 179, 112, 0.55);
+  border-color: rgba(245, 197, 24, 0.55);
   background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
-  color: var(--cham-bronze);
+  color: var(--cham-gold-vivid);
 }
 
 /* Personal Roadmap 2-Col Grid */
 .roadmap-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 30px;
 }
 
 @media (min-width: 768px) {
@@ -1115,44 +1213,45 @@ a.btn-post-link:hover {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px 12px;
-  margin-bottom: 16px;
+  gap: 10px 15px;
+  margin-bottom: 20px;
 }
 
 .roadmap-footer {
-  padding-top: 16px;
+  padding-top: 20px;
   border-top: 1px solid var(--border-warm);
 }
 
 .stage-note {
-  font-size: 12.5px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--ink-muted);
 }
 
-/* Bridge Banner to Handbook (Prussian Navy Anchor) */
+/* Bridge Banner to Handbook (Phương án M1: Than chì rượu & Hồng san hô) */
 .bridge-banner {
-  margin-top: 32px;
-  padding: 24px;
+  margin-top: 40px;
+  padding: 30px;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--navy-border);
-  border-left: 4px solid var(--fire-primary);
-  background-color: var(--navy-anchor);
+  border: 1px solid var(--fire-wine-deep);
+  border-left: 5px solid var(--fire-primary);
+  background: linear-gradient(135deg, var(--fire-wine-dark) 0%, var(--fire-wine-mid) 60%, var(--fire-wine-deep) 100%);
   color: var(--on-fire);
   cursor: pointer;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .bridge-banner:hover {
-  border-color: var(--fire-soft);
+  border-color: var(--fire-light);
+  transform: translateY(-2px);
 }
 
 .bridge-banner .eyebrow-fire {
-  color: var(--fire-soft);
+  color: var(--fire-coral-glow);
 }
 
 .bridge-banner-title {
-  font-size: 18px;
+  font-size: 22.5px;
   line-height: 1.4;
   font-weight: 700;
   color: var(--on-fire);
@@ -1160,20 +1259,20 @@ a.btn-post-link:hover {
 
 @media (min-width: 768px) {
   .bridge-banner-title {
-    font-size: 20px;
+    font-size: 25px;
   }
 }
 
-/* 9. View 2: Cẩm Nang & Blog */
+/* 9. View 2: Cẩm Nang & Blog (+25% Scale) */
 .handbook-back-row {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .handbook-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
 @media (min-width: 768px) {
@@ -1191,28 +1290,28 @@ a.btn-post-link:hover {
 
 @media (min-width: 768px) {
   .search-box {
-    max-width: 340px;
+    max-width: 420px;
   }
 }
 
 .search-icon {
   position: absolute;
-  left: 16px;
+  left: 18px;
   top: 50%;
   transform: translateY(-50%);
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   color: var(--ink-muted);
   pointer-events: none;
 }
 
 .search-input {
   width: 100%;
-  padding: 10px 16px 10px 42px;
+  padding: 12px 20px 12px 48px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
-  font-size: 14.5px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--ink-charcoal);
   transition: border-color var(--transition-fast);
@@ -1230,15 +1329,15 @@ a.btn-post-link:hover {
 .filter-pills-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .filter-pill {
-  padding: 8px 16px;
+  padding: 10px 20px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--ink-charcoal);
   transition: border-color var(--transition-fast), color var(--transition-fast);
@@ -1250,18 +1349,18 @@ a.btn-post-link:hover {
 }
 
 .filter-pill.is-selected {
-  border-color: transparent;
-  background: linear-gradient(135deg, var(--fire-primary) 0%, var(--fire-mid) 60%, var(--fire-deep) 100%);
+  border-color: var(--fire-deep);
+  background: linear-gradient(135deg, var(--fire-light) 0%, var(--fire-primary) 55%, var(--fire-deep) 100%);
   color: var(--on-fire);
 }
 
 .handbook-container {
-  min-height: 260px;
+  min-height: 300px;
 }
 
 .empty-state-card {
-  min-height: 260px;
-  padding: 32px 24px;
+  min-height: 300px;
+  padding: 40px 30px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
@@ -1273,14 +1372,14 @@ a.btn-post-link:hover {
 }
 
 .empty-state-text {
-  max-width: 540px;
-  margin-top: 8px;
+  max-width: 660px;
+  margin-top: 10px;
 }
 
 .handbook-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 20px;
 }
 
 .handbook-item-card {
@@ -1296,12 +1395,12 @@ a.btn-post-link:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: 15px;
+  margin-bottom: 10px;
 }
 
 .meta-date {
-  font-size: 12.5px;
+  font-size: 15.5px;
   font-weight: 600;
   color: var(--ink-muted);
 }
@@ -1311,65 +1410,65 @@ a.btn-post-link:hover {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-warm);
   background-color: var(--surface-card);
-  padding: 24px;
+  padding: 30px;
 }
 
 @media (min-width: 768px) {
   .article-reader-card {
-    padding: 32px;
+    padding: 40px;
   }
 }
 
 .article-reader-header {
-  margin-top: 24px;
-  padding-bottom: 24px;
+  margin-top: 30px;
+  padding-bottom: 30px;
   border-bottom: 1px solid var(--border-warm);
 }
 
 .article-lead {
-  margin-top: 12px;
-  font-size: 16px;
+  margin-top: 15px;
+  font-size: 20px;
   line-height: 1.6;
   font-weight: 600;
   color: var(--ink-muted);
 }
 
 .article-reader-body {
-  margin-top: 24px;
+  margin-top: 30px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .article-paragraph {
-  font-size: 16px;
+  font-size: 20px;
   line-height: 1.75;
   font-weight: 600;
   color: var(--ink-charcoal);
 }
 
-/* 10. Section 3: Bottom CTA & Contact Footer */
+/* 10. Section 3: Bottom CTA & Contact Footer (+25% Scale) */
 .site-footer {
-  padding: 48px 0 56px;
-  scroll-margin-top: 84px;
+  padding: 60px 0 70px;
+  scroll-margin-top: 96px;
 }
 
 @media (min-width: 768px) {
   .site-footer {
-    padding: 56px 0 72px;
+    padding: 70px 0 90px;
   }
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 40px;
 }
 
 @media (min-width: 768px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 48px;
+    gap: 60px;
     align-items: start;
   }
 }
@@ -1377,7 +1476,7 @@ a.btn-post-link:hover {
 .footer-left {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .footer-italic-fire {
@@ -1394,8 +1493,8 @@ a.btn-post-link:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
+  gap: 20px;
+  padding: 20px 0;
   border-bottom: 1px solid var(--border-warm);
   transition: color var(--transition-fast);
 }
@@ -1410,18 +1509,18 @@ a.contact-row:hover {
 }
 
 .contact-platform {
-  font-size: 18px;
+  font-size: 22.5px;
   font-weight: 700;
 }
 
 @media (min-width: 768px) {
   .contact-platform {
-    font-size: 20px;
+    font-size: 25px;
   }
 }
 
 .contact-value {
-  font-size: 14.5px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--ink-muted);
   text-align: right;
