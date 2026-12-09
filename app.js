@@ -286,4 +286,98 @@ const isTopTarget =
       }
     });
   });
+  /* ==========================================================================
+     SCROLL SPY: Tự động sáng màu, gạch chân & phóng to 15% mục Menu khi cuộn
+     ========================================================================== */
+  (function initNavScrollSpy() {
+    const homeView = document.getElementById("home");
+    const sectionIds = ["about", "projects", "contact"];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const sectionNavLinks = Array.from(
+      document.querySelectorAll(".main-nav .nav-link")
+    ).filter((link) => {
+      const target =
+        link.dataset.scrollTarget ||
+        (link.getAttribute("href") || "").replace("#", "");
+      return sectionIds.includes(target);
+    });
+
+    if (!sections.length || !sectionNavLinks.length) return;
+
+    let currentSectionId = "about";
+
+    function isHomeActive() {
+      if (!homeView) return true;
+      return (
+        !homeView.classList.contains("is-hidden") &&
+        homeView.classList.contains("is-visible")
+      );
+    }
+
+    function setActiveSectionNav(targetId) {
+      currentSectionId = targetId;
+      sectionNavLinks.forEach((link) => {
+        const linkTarget =
+          link.dataset.scrollTarget ||
+          (link.getAttribute("href") || "").replace("#", "");
+        link.classList.toggle(
+          "is-active-nav",
+          isHomeActive() && linkTarget === targetId
+        );
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!isHomeActive()) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSectionNav(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: 0
+      }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+
+    // Giữ sáng mục "Liên hệ" khi cuộn chạm đáy trang
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!isHomeActive()) return;
+        const nearBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 24;
+        if (nearBottom && sections.some((s) => s.id === "contact")) {
+          setActiveSectionNav("contact");
+        }
+      },
+      { passive: true }
+    );
+
+    // Đồng bộ trạng thái khi bấm chuyển qua lại giữa Trang chủ và Cẩm nang & Blog
+    document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        const navTarget = link.dataset.navTarget;
+        const scrollTarget =
+          link.dataset.scrollTarget ||
+          (link.getAttribute("href") || "").replace("#", "");
+
+        if (navTarget === "handbook" || scrollTarget === "handbook") {
+          sectionNavLinks.forEach((el) => el.classList.remove("is-active-nav"));
+        } else if (sectionIds.includes(scrollTarget)) {
+          requestAnimationFrame(() => setActiveSectionNav(scrollTarget));
+        }
+      });
+    });
+
+    setActiveSectionNav(currentSectionId);
+  })();
 })();
