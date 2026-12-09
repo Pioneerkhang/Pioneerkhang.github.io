@@ -1,7 +1,7 @@
 /* ============================================================================
-   STYLE.CSS — KHANG TIÊN PHONG (V1.3.9 +10% SCALE & M2 FIRE-NAVY • 60FPS)
-   Cá nhân: Đỏ Lửa Hồng + Chữ Trắng Kem => Xanh Hải Quân #102A43 + Chữ Hồng San Hô
-   Chạm Crew: Vàng kim #F5C518 => Xanh Navy 3 điểm + Chữ Vàng #F5C518
+   STYLE.CSS — KHANG TIÊN PHONG (V1.4.0-Neumorphism • Phương án N2 • 60FPS)
+   Nền giấy kem #F6F1E7 nổi khối Neumorphism + 3 khối neo Hải Quân tương phản
+   Menu: Giữ màu + gạch chân + phóng to 15% khi hover/scroll | Lún chìm khi nhấn
    ============================================================================ */
 
 :root {
@@ -11,6 +11,13 @@
   --border-warm: #DCD3C4;
   --ink-charcoal: #1E1B18;
   --ink-muted: #5C554C;
+
+  /* Hệ bóng đổ Neumorphism mềm (nguồn sáng trên-trái, 60fps) */
+  --neu-edge: rgba(255, 255, 255, 0.72);
+  --neu-raised: 8px 8px 18px rgba(186, 175, 158, 0.48), -8px -8px 18px rgba(255, 255, 255, 0.88);
+  --neu-raised-sm: 4px 4px 10px rgba(186, 175, 158, 0.45), -4px -4px 10px rgba(255, 255, 255, 0.85);
+  --neu-pressed: inset 3px 3px 7px rgba(176, 165, 148, 0.55), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+  --neu-navy-raised: 10px 10px 22px rgba(176, 165, 148, 0.55), -6px -6px 16px rgba(255, 255, 255, 0.75);
 
   /* Nhận diện Khang Tiên Phong (Phương án M2: Đỏ Lửa Hồng <-> Xanh Hải Quân Trầm) */
   --fire-light: #FB7185;
@@ -40,9 +47,9 @@
   --cham-cream: #F4EFDF;
 
   --font-serif: "Spectral", Georgia, "Times New Roman", serif;
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --radius-lg: 20px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
   --radius-pill: 9999px;
 
   --transition-fast: 160ms ease-out;
@@ -128,14 +135,14 @@ img {
 
 .section-block {
   padding: 44px 0;
-  border-bottom: 1px solid var(--border-warm);
-  scroll-margin-top: 84px;
+  border-bottom: 1px solid rgba(220, 211, 196, 0.65);
+  scroll-margin-top: 86px;
 }
 
 .subsection-block {
   padding-bottom: 44px;
   margin-bottom: 44px;
-  border-bottom: 1px solid var(--border-warm);
+  border-bottom: 1px solid rgba(220, 211, 196, 0.65);
 }
 
 @media (min-width: 768px) {
@@ -148,19 +155,20 @@ img {
   }
 }
 
-/* 3. Sticky Minimalist Header (Solid background, 0 blur for 60fps) */
+/* 3. Sticky Neumorphic Header (Solid background, 0 blur for 60fps) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   background-color: var(--bg-paper);
-  border-bottom: 1px solid var(--border-warm);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 6px 18px rgba(186, 175, 158, 0.3);
 }
 
 .header-inner {
   max-width: 1300px;
   margin: 0 auto;
-  padding: 18px 26px;
+  padding: 16px 26px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -189,6 +197,7 @@ img {
   height: 9px;
   border-radius: var(--radius-pill);
   background-color: var(--fire-primary);
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
   flex-shrink: 0;
 }
 
@@ -196,10 +205,12 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px 26px;
+  gap: 12px 22px;
 }
 
+/* Menu điều hướng: Giữ màu + gạch chân + phóng to 15% khi hover/scroll; lún chìm khi nhấn */
 .nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -207,15 +218,42 @@ img {
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--ink-charcoal);
-  padding: 5px 0;
-  border-bottom: 2px solid transparent;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--fire-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 200ms ease;
 }
 
 .nav-link:hover,
 .nav-link.is-active-nav {
   color: var(--fire-mid);
-  border-bottom-color: var(--fire-primary);
+  transform: scale(1.15);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active-nav::after {
+  transform: scaleX(1);
+}
+
+.nav-link:active {
+  box-shadow: var(--neu-pressed);
+  transform: scale(0.94);
 }
 
 .nav-dot {
@@ -326,7 +364,7 @@ img {
   }
 }
 
-/* 6. Section 1: Hero 3-Column Editorial Dossier */
+/* 6. Section 1: Hero 3-Column Editorial Dossier (Neumorphism) */
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -357,9 +395,10 @@ img {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 20px 20px;
-  border: 1px solid var(--border-warm);
-  background-color: var(--inset-warm);
+  border-radius: 999px 999px 22px 22px;
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -383,8 +422,9 @@ img {
   width: 70px;
   height: 70px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -403,7 +443,7 @@ img {
 }
 
 .hero-status-row {
-  margin-top: 13px;
+  margin-top: 16px;
   display: flex;
   justify-content: center;
 }
@@ -419,18 +459,15 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   font-size: 14px;
   font-weight: 700;
   color: var(--ink-charcoal);
   white-space: nowrap;
-}
-
-.status-pill {
-  background-color: var(--inset-warm);
 }
 
 .status-dot {
@@ -464,15 +501,17 @@ img {
   }
 }
 
+/* Ô thông tin liên hệ nhanh: Nổi khối Neumorphism mềm, không làm rãnh chìm */
 .quick-contact-box {
   margin-top: 9px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 18px;
-  padding: 18px;
+  padding: 20px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
 }
 
 @media (min-width: 640px) {
@@ -510,11 +549,12 @@ img {
   color: var(--fire-mid);
 }
 
-/* Column 3: Structured CV Summary (Prussian Navy Anchor) */
+/* Column 3: Structured CV Summary (Phương án N2 — Khối Neo Hải Quân Nổi Sâu) */
 .hero-cv-aside {
   border-radius: var(--radius-lg);
   border: 1px solid var(--navy-border);
-  background-color: var(--navy-anchor);
+  background: linear-gradient(145deg, #13314E 0%, var(--navy-anchor) 100%);
+  box-shadow: var(--neu-navy-raised);
   color: var(--on-fire);
   padding: 26px;
 }
@@ -530,6 +570,7 @@ img {
 .hero-cv-aside .pill-tag {
   background-color: var(--navy-pill);
   border-color: var(--navy-border);
+  box-shadow: none;
   color: var(--on-fire);
 }
 
@@ -549,21 +590,22 @@ img {
   border-top: 1px solid var(--navy-border);
 }
 
-/* 7. Pills, Metallic Sheen & Action Buttons (+10% Scale) */
+/* 7. Pills, Metallic Sheen & Neumorphic Action Buttons */
 .pill-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 9px;
+  gap: 10px;
+  margin-top: 10px;
 }
 
 .pill-tag {
   display: inline-flex;
   align-items: center;
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
-  background-color: var(--inset-warm);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   font-size: 14px;
   font-weight: 700;
   color: var(--ink-charcoal);
@@ -600,7 +642,7 @@ img {
   left: 155%;
 }
 
-/* Nút Hành Động Cá Nhân — Phương án M2 (Đỏ Lửa Hồng -> Xanh Hải Quân Trầm + Chữ Hồng San Hô) */
+/* Nút Hành Động Cá Nhân — Phương án M2 + Nổi/Lún Neumorphism */
 .btn-fire-primary {
   position: relative;
   isolation: isolate;
@@ -613,13 +655,14 @@ img {
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--fire-deep);
   background: linear-gradient(135deg, var(--fire-light) 0%, var(--fire-primary) 55%, var(--fire-mid) 100%);
+  box-shadow: var(--neu-raised-sm);
   color: var(--on-fire);
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
-  transition: color var(--transition-swap), border-color var(--transition-swap), transform var(--transition-fast);
+  transition: color var(--transition-swap), border-color var(--transition-swap), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-fire-primary::before {
@@ -651,9 +694,10 @@ img {
 
 .btn-fire-primary:active {
   transform: scale(0.95);
+  box-shadow: var(--neu-pressed);
 }
 
-/* Cả 2 Nút Chạm Crew — Chuẩn V3.3.17 (Vàng Kim #F5C518 -> Xanh Navy 3 điểm + Chữ Vàng) */
+/* Cả 2 Nút Chạm Crew — Chuẩn V3.3.17 + Nổi/Lún Neumorphism */
 .btn-cham-primary,
 .btn-cham-secondary {
   position: relative;
@@ -667,13 +711,14 @@ img {
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--cham-gold-border);
   background: linear-gradient(135deg, var(--cham-gold-bright) 0%, var(--cham-gold-vivid) 55%, var(--cham-gold-metal) 100%);
+  box-shadow: var(--neu-raised-sm);
   color: var(--cham-ink-dark);
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
-  transition: color var(--transition-swap), border-color var(--transition-swap), transform var(--transition-fast);
+  transition: color var(--transition-swap), border-color var(--transition-swap), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-cham-primary::before,
@@ -710,6 +755,7 @@ img {
 .btn-cham-primary:active,
 .btn-cham-secondary:active {
   transform: scale(0.95);
+  box-shadow: var(--neu-pressed);
 }
 
 .btn-paper-secondary {
@@ -718,17 +764,23 @@ img {
   justify-content: center;
   padding: 11px 22px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
+  border: 1px solid var(--neu-edge);
   background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   color: var(--ink-charcoal);
   font-size: 14.5px;
   font-weight: 700;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  transition: color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-paper-secondary:hover {
-  border-color: var(--fire-primary);
   color: var(--fire-mid);
+  transform: translateY(-2px);
+}
+
+.btn-paper-secondary:active {
+  transform: scale(0.96);
+  box-shadow: var(--neu-pressed);
 }
 
 .btn-fire-primary.is-disabled,
@@ -742,18 +794,24 @@ img {
   align-items: center;
   gap: 9px;
   padding: 9px 18px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   font-size: 14.5px;
   font-weight: 700;
   color: var(--ink-charcoal);
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  transition: color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-outline-sm:hover {
-  border-color: var(--fire-primary);
   color: var(--fire-mid);
+  transform: translateY(-1px);
+}
+
+.btn-outline-sm:active {
+  transform: scale(0.96);
+  box-shadow: var(--neu-pressed);
 }
 
 .inline-action-link {
@@ -770,7 +828,7 @@ img {
   text-decoration: underline;
 }
 
-/* 8. Section 2: Showcase (Chạm Crew Featured + External Events + Roadmap) */
+/* 8. Section 2: Showcase (Neumorphism Cards + Navy Accent Box) */
 .section-header {
   margin-bottom: 26px;
 }
@@ -786,9 +844,10 @@ img {
 
 .card-featured {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-warm);
+  border: 1px solid var(--neu-edge);
   border-top: 4px solid var(--fire-primary);
-  background-color: var(--surface-card);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised);
   padding: 26px;
   margin-bottom: 35px;
 }
@@ -815,6 +874,7 @@ img {
 .card-featured.theme-chamcrew .result-highlight-box {
   border-color: rgba(213, 179, 112, 0.5);
   background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
+  box-shadow: var(--neu-raised-sm);
   color: var(--cham-cream);
 }
 
@@ -834,10 +894,12 @@ img {
   color: var(--cham-navy);
 }
 
+/* Ô thông tin kết quả: Nổi khối Neumorphism mềm, không làm rãnh chìm */
 .outcome-inset-box {
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-warm);
-  background-color: var(--inset-warm);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   padding: 18px;
   margin-bottom: 26px;
 }
@@ -846,6 +908,7 @@ img {
   border-radius: var(--radius-md);
   border: 1px solid var(--navy-border);
   background-color: var(--navy-anchor);
+  box-shadow: var(--neu-raised-sm);
   color: var(--on-fire);
   padding: 18px 22px;
   margin-bottom: 26px;
@@ -868,10 +931,10 @@ img {
   }
 }
 
-/* Hệ thống tài liệu 2x2 & Bảng danh mục 17 sự kiện 3 cột (+10% Scale) */
+/* Hệ thống tài liệu 2x2 & Bảng danh mục 17 sự kiện 3 cột (Nổi khối Neumorphism) */
 .featured-stack-section {
   padding-top: 26px;
-  border-top: 1px solid var(--border-warm);
+  border-top: 1px solid rgba(220, 211, 196, 0.7);
 }
 
 .featured-stack-section + .featured-stack-section {
@@ -894,8 +957,9 @@ img {
 .system-item-card {
   padding: 18px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-warm);
+  border: 1px solid var(--neu-edge);
   background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   font-size: 15.5px;
   line-height: 1.55;
   color: var(--ink-charcoal);
@@ -931,9 +995,10 @@ img {
 }
 
 .event-list-3col {
-  border: 1px solid var(--border-warm);
+  border: 1px solid var(--neu-edge);
   border-radius: var(--radius-md);
   background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   overflow: hidden;
 }
 
@@ -948,8 +1013,8 @@ img {
 
 .event-row-header {
   display: none;
-  background-color: var(--inset-warm);
-  border-bottom: 1px solid var(--border-warm);
+  background-color: rgba(234, 226, 211, 0.55);
+  border-bottom: 1px solid rgba(220, 211, 196, 0.7);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -971,7 +1036,7 @@ img {
 }
 
 .event-row-3col + .event-row-3col {
-  border-top: 1px solid var(--border-warm);
+  border-top: 1px solid rgba(220, 211, 196, 0.65);
 }
 
 .event-col-name {
@@ -1011,7 +1076,7 @@ img {
   width: 100%;
 }
 
-/* Fix [BUG-01]: isolation: isolate + z-index: -1 giúp chữ luôn nổi màu Vàng #F5C518 trên nền Navy */
+/* Nút dẫn bài đăng sự kiện: Nổi/Lún Neumorphism + Metallic + Navy/Vàng Chạm Crew */
 .btn-post-link {
   position: relative;
   isolation: isolate;
@@ -1022,14 +1087,15 @@ img {
   gap: 7px;
   padding: 7px 14px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   font-size: 13.5px;
   font-weight: 700;
   color: var(--cham-ink-dark);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
-  transition: color var(--transition-swap), border-color var(--transition-swap), transform var(--transition-fast);
+  transition: color var(--transition-swap), border-color var(--transition-swap), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 a.btn-post-link::before {
@@ -1088,12 +1154,14 @@ a.btn-post-link:hover::after {
 
 a.btn-post-link:active {
   transform: scale(0.95);
+  box-shadow: var(--neu-pressed);
 }
 
 .btn-post-link.is-pending {
   cursor: default;
   color: var(--ink-muted);
-  background-color: var(--inset-warm);
+  box-shadow: none;
+  border: 1px solid rgba(220, 211, 196, 0.7);
 }
 
 .pending-chip {
@@ -1101,8 +1169,9 @@ a.btn-post-link:active {
   align-items: center;
   padding: 2px 9px;
   border-radius: var(--radius-pill);
-  background-color: var(--inset-warm);
-  border: 1px solid var(--border-warm);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--neu-edge);
+  box-shadow: var(--neu-raised-sm);
   font-size: 12px;
   font-weight: 700;
   color: var(--ink-muted);
@@ -1111,14 +1180,14 @@ a.btn-post-link:active {
 .card-featured-footer {
   margin-top: 26px;
   padding-top: 26px;
-  border-top: 1px solid var(--border-warm);
+  border-top: 1px solid rgba(220, 211, 196, 0.7);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
 }
 
-/* External Events Grid */
+/* External Events Grid (Neumorphic Cards) */
 .events-grid-3 {
   display: grid;
   grid-template-columns: 1fr;
@@ -1136,9 +1205,10 @@ a.btn-post-link:active {
   flex-direction: column;
   justify-content: space-between;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
-  padding: 18px;
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised);
+  padding: 20px;
 }
 
 .media-frame-16x9 {
@@ -1146,8 +1216,9 @@ a.btn-post-link:active {
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-warm);
-  background-color: var(--inset-warm);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   overflow: hidden;
   margin-bottom: 18px;
 }
@@ -1192,6 +1263,7 @@ a.btn-post-link:active {
 .pill-tag.is-cham-crew {
   border-color: rgba(245, 197, 24, 0.55);
   background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
+  box-shadow: none;
   color: var(--cham-gold-vivid);
 }
 
@@ -1219,7 +1291,7 @@ a.btn-post-link:active {
 
 .roadmap-footer {
   padding-top: 18px;
-  border-top: 1px solid var(--border-warm);
+  border-top: 1px solid rgba(220, 211, 196, 0.7);
 }
 
 .stage-note {
@@ -1228,7 +1300,7 @@ a.btn-post-link:active {
   color: var(--ink-muted);
 }
 
-/* Bridge Banner to Handbook (Phương án M2: Xanh Hải Quân Trầm & Đỏ Lửa Hồng) */
+/* Bridge Banner to Handbook (Phương án N2 + M2: Hải Quân Nổi Sâu & Đỏ Lửa Hồng) */
 .bridge-banner {
   margin-top: 35px;
   padding: 26px;
@@ -1236,6 +1308,7 @@ a.btn-post-link:active {
   border: 1px solid var(--navy-border);
   border-left: 5px solid var(--fire-primary);
   background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-anchor) 60%, var(--navy-border) 100%);
+  box-shadow: var(--neu-navy-raised);
   color: var(--on-fire);
   cursor: pointer;
   transition: border-color var(--transition-fast), transform var(--transition-fast);
@@ -1244,6 +1317,10 @@ a.btn-post-link:active {
 .bridge-banner:hover {
   border-color: var(--fire-light);
   transform: translateY(-2px);
+}
+
+.bridge-banner:active {
+  transform: scale(0.98);
 }
 
 .bridge-banner .eyebrow-fire {
@@ -1263,7 +1340,7 @@ a.btn-post-link:active {
   }
 }
 
-/* 9. View 2: Cẩm Nang & Blog (+10% Scale) */
+/* 9. View 2: Cẩm Nang & Blog (Neumorphism) */
 .handbook-back-row {
   margin-bottom: 18px;
 }
@@ -1309,8 +1386,9 @@ a.btn-post-link:active {
   width: 100%;
   padding: 11px 18px 11px 44px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-pressed);
   font-size: 16px;
   font-weight: 600;
   color: var(--ink-charcoal);
@@ -1329,28 +1407,35 @@ a.btn-post-link:active {
 .filter-pills-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 10px;
 }
 
 .filter-pill {
   padding: 9px 18px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised-sm);
   font-size: 14.5px;
   font-weight: 700;
   color: var(--ink-charcoal);
-  transition: border-color var(--transition-fast), color var(--transition-fast);
+  transition: color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 
 .filter-pill:hover {
-  border-color: var(--navy-anchor);
   color: var(--navy-anchor);
+  transform: translateY(-1px);
+}
+
+.filter-pill:active {
+  transform: scale(0.95);
+  box-shadow: var(--neu-pressed);
 }
 
 .filter-pill.is-selected {
   border-color: var(--fire-deep);
   background: linear-gradient(135deg, var(--fire-light) 0%, var(--fire-primary) 55%, var(--fire-mid) 100%);
+  box-shadow: var(--neu-raised-sm);
   color: var(--on-fire);
 }
 
@@ -1362,8 +1447,9 @@ a.btn-post-link:active {
   min-height: 265px;
   padding: 35px 26px;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1379,16 +1465,17 @@ a.btn-post-link:active {
 .handbook-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 20px;
 }
 
 .handbook-item-card {
   cursor: pointer;
-  transition: border-color var(--transition-fast);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
 }
 
 .handbook-item-card:hover {
-  border-color: var(--fire-primary);
+  border-color: rgba(225, 29, 72, 0.35);
+  transform: translateY(-2px);
 }
 
 .handbook-item-meta {
@@ -1408,8 +1495,9 @@ a.btn-post-link:active {
 /* Article Reader Mode */
 .article-reader-card {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-warm);
-  background-color: var(--surface-card);
+  border: 1px solid var(--neu-edge);
+  background-color: var(--bg-paper);
+  box-shadow: var(--neu-raised);
   padding: 26px;
 }
 
@@ -1422,7 +1510,7 @@ a.btn-post-link:active {
 .article-reader-header {
   margin-top: 26px;
   padding-bottom: 26px;
-  border-bottom: 1px solid var(--border-warm);
+  border-bottom: 1px solid rgba(220, 211, 196, 0.7);
 }
 
 .article-lead {
@@ -1447,10 +1535,10 @@ a.btn-post-link:active {
   color: var(--ink-charcoal);
 }
 
-/* 10. Section 3: Bottom CTA & Contact Footer (+10% Scale) */
+/* 10. Section 3: Bottom CTA & Contact Footer */
 .site-footer {
   padding: 52px 0 62px;
-  scroll-margin-top: 84px;
+  scroll-margin-top: 86px;
 }
 
 @media (min-width: 768px) {
@@ -1495,7 +1583,7 @@ a.btn-post-link:active {
   justify-content: space-between;
   gap: 18px;
   padding: 18px 0;
-  border-bottom: 1px solid var(--border-warm);
+  border-bottom: 1px solid rgba(220, 211, 196, 0.75);
   transition: color var(--transition-fast);
 }
 
