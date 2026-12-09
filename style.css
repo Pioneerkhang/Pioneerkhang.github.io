@@ -55,6 +55,18 @@
   --transition-fast: 160ms ease-out;
   --transition-swap: 350ms ease;
   --transition-view: 350ms ease-in-out;
+
+   /* Biến Vector Blueprint 2px: P2 Gân lá chạm khắc & P1 Rễ cây công nghệ */
+  --svg-rails-red: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221300%22%20height=%22360%22%20viewBox=%220%200%201300%20360%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23E11D48%22%20stroke-width=%222%22%3E%20%3Cline%20x1=%2210%22%20y1=%220%22%20x2=%2210%22%20y2=%22360%22%20stroke-opacity=%220.28%22/%3E%20%3Cpolyline%20points=%2210,56%203,63%203,128%22%20stroke-opacity=%220.38%22/%3E%20%3Crect%20x=%221%22%20y=%22128%22%20width=%224%22%20height=%224%22%20stroke-opacity=%220.45%22/%3E%20%3Cpolyline%20points=%2210,185%2019,194%2019,262%2014,267%22%20stroke-opacity=%220.28%22/%3E%20%3Cline%20x1=%225%22%20y1=%2228%22%20x2=%2215%22%20y2=%2228%22%20stroke-opacity=%220.35%22/%3E%20%3Cline%20x1=%225%22%20y1=%22156%22%20x2=%2215%22%20y2=%22156%22%20stroke-opacity=%220.35%22/%3E%20%3Cline%20x1=%225%22%20y1=%22312%22%20x2=%2215%22%20y2=%22312%22%20stroke-opacity=%220.35%22/%3E%20%3Cline%20x1=%221290%22%20y1=%220%22%20x2=%221290%22%20y2=%22360%22%20stroke-opacity=%220.28%22/%3E%20%3Cpolyline%20points=%221290,84%201297,91%201297,158%22%20stroke-opacity=%220.38%22/%3E%20%3Crect%20x=%221295%22%20y=%22158%22%20width=%224%22%20height=%224%22%20stroke-opacity=%220.45%22/%3E%20%3Cpolyline%20points=%221290,210%201281,219%201281,288%201286,293%22%20stroke-opacity=%220.28%22/%3E%20%3Cline%20x1=%221285%22%20y1=%2244%22%20x2=%221295%22%20y2=%2244%22%20stroke-opacity=%220.35%22/%3E%20%3Cline%20x1=%221285%22%20y1=%22180%22%20x2=%221295%22%20y2=%22180%22%20stroke-opacity=%220.35%22/%3E%20%3Cline%20x1=%221285%22%20y1=%22332%22%20x2=%221295%22%20y2=%22332%22%20stroke-opacity=%220.35%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+  --svg-leaf-red: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22180%22%20height=%22180%22%20viewBox=%220%200%20180%20180%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%239F1239%22%20stroke-opacity=%220.065%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%20%3Cpath%20d=%22M0%20180%20L180%200%22%20stroke-width=%221.6%22/%3E%20%3Cpath%20d=%22M45%20135%20L20%2065%20L0%2045%20M90%2090%20L55%2025%20L40%200%20M135%2045%20L115%2010%22%20stroke-width=%221.2%22/%3E%20%3Cpath%20d=%22M45%20135%20L115%20160%20L135%20180%20M90%2090%20L155%20125%20L180%20140%20M135%2045%20L170%2065%22%20stroke-width=%221.2%22/%3E%20%3Crect%20x=%2214%22%20y=%2214%22%20width=%2226%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2248%22%20y=%228%22%20width=%2222%22%20height=%2216%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2210%22%20y=%2246%22%20width=%2218%22%20height=%2224%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2236%22%20y=%2242%22%20width=%2224%22%20height=%2222%22%20rx=%228%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2268%22%20y=%2234%22%20width=%2220%22%20height=%2218%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2212%22%20y=%2284%22%20width=%2224%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2244%22%20y=%2276%22%20width=%2220%22%20height=%2222%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2218%22%20y=%22116%22%20width=%2222%22%20height=%2218%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22112%22%20y=%2272%22%20width=%2224%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22144%22%20y=%2264%22%20width=%2222%22%20height=%2224%22%20rx=%228%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2296%22%20y=%22104%22%20width=%2222%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22128%22%20y=%22100%22%20width=%2226%22%20height=%2218%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2282%22%20y=%22136%22%20width=%2224%22%20height=%2222%22%20rx=%228%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22116%22%20y=%22132%22%20width=%2220%22%20height=%2224%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22148%22%20y=%22146%22%20width=%2222%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Ccircle%20cx=%2227%22%20cy=%2224%22%20r=%221.6%22%20fill=%22%239F1239%22%20fill-opacity=%220.065%22/%3E%20%3Ccircle%20cx=%2248%22%20cy=%2253%22%20r=%221.6%22%20fill=%22%239F1239%22%20fill-opacity=%220.065%22/%3E%20%3Ccircle%20cx=%22124%22%20cy=%2282%22%20r=%221.6%22%20fill=%22%239F1239%22%20fill-opacity=%220.065%22/%3E%20%3Ccircle%20cx=%2294%22%20cy=%22147%22%20r=%221.6%22%20fill=%22%239F1239%22%20fill-opacity=%220.065%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+  --svg-leaf-gold: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22180%22%20height=%22180%22%20viewBox=%220%200%20180%20180%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%238C661F%22%20stroke-opacity=%220.075%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%20%3Cpath%20d=%22M0%20180%20L180%200%22%20stroke-width=%221.6%22/%3E%20%3Cpath%20d=%22M45%20135%20L20%2065%20L0%2045%20M90%2090%20L55%2025%20L40%200%20M135%2045%20L115%2010%22%20stroke-width=%221.2%22/%3E%20%3Cpath%20d=%22M45%20135%20L115%20160%20L135%20180%20M90%2090%20L155%20125%20L180%20140%20M135%2045%20L170%2065%22%20stroke-width=%221.2%22/%3E%20%3Crect%20x=%2214%22%20y=%2214%22%20width=%2226%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2248%22%20y=%228%22%20width=%2222%22%20height=%2216%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2210%22%20y=%2246%22%20width=%2218%22%20height=%2224%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2236%22%20y=%2242%22%20width=%2224%22%20height=%2222%22%20rx=%228%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2268%22%20y=%2234%22%20width=%2220%22%20height=%2218%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2212%22%20y=%2284%22%20width=%2224%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2244%22%20y=%2276%22%20width=%2220%22%20height=%2222%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2218%22%20y=%22116%22%20width=%2222%22%20height=%2218%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22112%22%20y=%2272%22%20width=%2224%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22144%22%20y=%2264%22%20width=%2222%22%20height=%2224%22%20rx=%228%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2296%22%20y=%22104%22%20width=%2222%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22128%22%20y=%22100%22%20width=%2226%22%20height=%2218%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2282%22%20y=%22136%22%20width=%2224%22%20height=%2222%22%20rx=%228%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22116%22%20y=%22132%22%20width=%2220%22%20height=%2224%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22148%22%20y=%22146%22%20width=%2222%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Ccircle%20cx=%2227%22%20cy=%2224%22%20r=%221.6%22%20fill=%22%238C661F%22%20fill-opacity=%220.075%22/%3E%20%3Ccircle%20cx=%2248%22%20cy=%2253%22%20r=%221.6%22%20fill=%22%238C661F%22%20fill-opacity=%220.075%22/%3E%20%3Ccircle%20cx=%22124%22%20cy=%2282%22%20r=%221.6%22%20fill=%22%238C661F%22%20fill-opacity=%220.075%22/%3E%20%3Ccircle%20cx=%2294%22%20cy=%22147%22%20r=%221.6%22%20fill=%22%238C661F%22%20fill-opacity=%220.075%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+  --svg-leaf-coral: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22180%22%20height=%22180%22%20viewBox=%220%200%20180%20180%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23FB7185%22%20stroke-opacity=%220.11%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%20%3Cpath%20d=%22M0%20180%20L180%200%22%20stroke-width=%221.6%22/%3E%20%3Cpath%20d=%22M45%20135%20L20%2065%20L0%2045%20M90%2090%20L55%2025%20L40%200%20M135%2045%20L115%2010%22%20stroke-width=%221.2%22/%3E%20%3Cpath%20d=%22M45%20135%20L115%20160%20L135%20180%20M90%2090%20L155%20125%20L180%20140%20M135%2045%20L170%2065%22%20stroke-width=%221.2%22/%3E%20%3Crect%20x=%2214%22%20y=%2214%22%20width=%2226%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2248%22%20y=%228%22%20width=%2222%22%20height=%2216%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2210%22%20y=%2246%22%20width=%2218%22%20height=%2224%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2236%22%20y=%2242%22%20width=%2224%22%20height=%2222%22%20rx=%228%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2268%22%20y=%2234%22%20width=%2220%22%20height=%2218%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2212%22%20y=%2284%22%20width=%2224%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2244%22%20y=%2276%22%20width=%2220%22%20height=%2222%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2218%22%20y=%22116%22%20width=%2222%22%20height=%2218%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22112%22%20y=%2272%22%20width=%2224%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22144%22%20y=%2264%22%20width=%2222%22%20height=%2224%22%20rx=%228%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2296%22%20y=%22104%22%20width=%2222%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22128%22%20y=%22100%22%20width=%2226%22%20height=%2218%22%20rx=%226%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%2282%22%20y=%22136%22%20width=%2224%22%20height=%2222%22%20rx=%228%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22116%22%20y=%22132%22%20width=%2220%22%20height=%2224%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Crect%20x=%22148%22%20y=%22146%22%20width=%2222%22%20height=%2220%22%20rx=%227%22%20stroke-width=%220.95%22/%3E%20%3Ccircle%20cx=%2227%22%20cy=%2224%22%20r=%221.6%22%20fill=%22%23FB7185%22%20fill-opacity=%220.11%22/%3E%20%3Ccircle%20cx=%2248%22%20cy=%2253%22%20r=%221.6%22%20fill=%22%23FB7185%22%20fill-opacity=%220.11%22/%3E%20%3Ccircle%20cx=%22124%22%20cy=%2282%22%20r=%221.6%22%20fill=%22%23FB7185%22%20fill-opacity=%220.11%22/%3E%20%3Ccircle%20cx=%2294%22%20cy=%22147%22%20r=%221.6%22%20fill=%22%23FB7185%22%20fill-opacity=%220.11%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+  --svg-roots-left-red: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22240%22%20viewBox=%220%200%20400%20240%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23E11D48%22%20stroke-width=%222%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%20%3Cpolyline%20points=%220,0%2044,44%2044,118%2076,150%2076,205%22/%3E%20%3Cpolyline%20points=%2244,68%2018,94%2018,168%22/%3E%20%3Cpolyline%20points=%2224,24%2096,24%20132,60%20198,60%22/%3E%20%3Cpolyline%20points=%2296,24%2096,74%20122,100%22/%3E%20%3Cpolyline%20points=%220,48%2026,74%2026,132%22/%3E%20%3Crect%20x=%2272%22%20y=%22205%22%20width=%228%22%20height=%228%22/%3E%20%3Crect%20x=%2214%22%20y=%22168%22%20width=%228%22%20height=%228%22/%3E%20%3Ccircle%20cx=%22198%22%20cy=%2260%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22122%22%20cy=%22100%22%20r=%224%22/%3E%20%3Ccircle%20cx=%2226%22%20cy=%22132%22%20r=%223.5%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+  --svg-roots-center-red: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22240%22%20viewBox=%220%200%20400%20240%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23E11D48%22%20stroke-width=%222%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%20%3Cpolyline%20points=%22200,0%20200,42%20162,80%20162,148%20134,176%22/%3E%20%3Cpolyline%20points=%22200,42%20238,80%20238,148%20266,176%22/%3E%20%3Cpolyline%20points=%22200,22%20126,22%2092,56%2048,56%22/%3E%20%3Cpolyline%20points=%22200,22%20274,22%20308,56%20352,56%22/%3E%20%3Cpolyline%20points=%22162,102%20186,126%20186,178%22/%3E%20%3Cpolyline%20points=%22238,102%20214,126%20214,178%22/%3E%20%3Crect%20x=%22130%22%20y=%22176%22%20width=%228%22%20height=%228%22/%3E%20%3Crect%20x=%22262%22%20y=%22176%22%20width=%228%22%20height=%228%22/%3E%20%3Ccircle%20cx=%2248%22%20cy=%2256%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22352%22%20cy=%2256%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22186%22%20cy=%22178%22%20r=%223.5%22/%3E%20%3Ccircle%20cx=%22214%22%20cy=%22178%22%20r=%223.5%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+  --svg-roots-right-red: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22240%22%20viewBox=%220%200%20400%20240%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23E11D48%22%20stroke-width=%222%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%20%3Cpolyline%20points=%22400,0%20356,44%20356,118%20324,150%20324,205%22/%3E%20%3Cpolyline%20points=%22356,68%20382,94%20382,168%22/%3E%20%3Cpolyline%20points=%22376,24%20304,24%20268,60%20202,60%22/%3E%20%3Cpolyline%20points=%22304,24%20304,74%20278,100%22/%3E%20%3Cpolyline%20points=%22400,48%20374,74%20374,132%22/%3E%20%3Crect%20x=%22320%22%20y=%22205%22%20width=%228%22%20height=%228%22/%3E%20%3Crect%20x=%22378%22%20y=%22168%22%20width=%228%22%20height=%228%22/%3E%20%3Ccircle%20cx=%22202%22%20cy=%2260%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22278%22%20cy=%22100%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22374%22%20cy=%22132%22%20r=%223.5%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+  --svg-roots-left-gold: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22240%22%20viewBox=%220%200%20400%20240%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23D4AF37%22%20stroke-width=%222%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%20%3Cpolyline%20points=%220,0%2044,44%2044,118%2076,150%2076,205%22/%3E%20%3Cpolyline%20points=%2244,68%2018,94%2018,168%22/%3E%20%3Cpolyline%20points=%2224,24%2096,24%20132,60%20198,60%22/%3E%20%3Cpolyline%20points=%2296,24%2096,74%20122,100%22/%3E%20%3Cpolyline%20points=%220,48%2026,74%2026,132%22/%3E%20%3Crect%20x=%2272%22%20y=%22205%22%20width=%228%22%20height=%228%22/%3E%20%3Crect%20x=%2214%22%20y=%22168%22%20width=%228%22%20height=%228%22/%3E%20%3Ccircle%20cx=%22198%22%20cy=%2260%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22122%22%20cy=%22100%22%20r=%224%22/%3E%20%3Ccircle%20cx=%2226%22%20cy=%22132%22%20r=%223.5%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+  --svg-roots-center-gold: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22240%22%20viewBox=%220%200%20400%20240%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23D4AF37%22%20stroke-width=%222%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%20%3Cpolyline%20points=%22200,0%20200,42%20162,80%20162,148%20134,176%22/%3E%20%3Cpolyline%20points=%22200,42%20238,80%20238,148%20266,176%22/%3E%20%3Cpolyline%20points=%22200,22%20126,22%2092,56%2048,56%22/%3E%20%3Cpolyline%20points=%22200,22%20274,22%20308,56%20352,56%22/%3E%20%3Cpolyline%20points=%22162,102%20186,126%20186,178%22/%3E%20%3Cpolyline%20points=%22238,102%20214,126%20214,178%22/%3E%20%3Crect%20x=%22130%22%20y=%22176%22%20width=%228%22%20height=%228%22/%3E%20%3Crect%20x=%22262%22%20y=%22176%22%20width=%228%22%20height=%228%22/%3E%20%3Ccircle%20cx=%2248%22%20cy=%2256%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22352%22%20cy=%2256%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22186%22%20cy=%22178%22%20r=%223.5%22/%3E%20%3Ccircle%20cx=%22214%22%20cy=%22178%22%20r=%223.5%22/%3E%20%3C/g%3E%20%3C/svg%3E");
+  --svg-roots-right-gold: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22240%22%20viewBox=%220%200%20400%20240%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23D4AF37%22%20stroke-width=%222%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%20%3Cpolyline%20points=%22400,0%20356,44%20356,118%20324,150%20324,205%22/%3E%20%3Cpolyline%20points=%22356,68%20382,94%20382,168%22/%3E%20%3Cpolyline%20points=%22376,24%20304,24%20268,60%20202,60%22/%3E%20%3Cpolyline%20points=%22304,24%20304,74%20278,100%22/%3E%20%3Cpolyline%20points=%22400,48%20374,74%20374,132%22/%3E%20%3Crect%20x=%22320%22%20y=%22205%22%20width=%228%22%20height=%228%22/%3E%20%3Crect%20x=%22378%22%20y=%22168%22%20width=%228%22%20height=%228%22/%3E%20%3Ccircle%20cx=%22202%22%20cy=%2260%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22278%22%20cy=%22100%22%20r=%224%22/%3E%20%3Ccircle%20cx=%22374%22%20cy=%22132%22%20r=%223.5%22/%3E%20%3C/g%3E%20%3C/svg%3E");
 }
 
 /* 1. Reset & Base Typography */
@@ -1644,8 +1656,62 @@ a.contact-row:hover {
   font-style: italic;
 }
 /* ============================================================================
-   11. Bio-Root Technical Blueprint Callouts & Title Block (V1.4.1 • R1)
+   2 & 11. Bio-Circuit Blueprint 2px: Thước đo đồng bộ + P1 Rễ cây + P2 Gân lá (V1.4.2)
    ============================================================================ */
+.main-container {
+  position: relative;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 26px;
+}
+
+@media (min-width: 1024px) {
+  .main-container {
+    padding-top: 38px;
+    background-image: var(--svg-rails-red);
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: 1300px 360px;
+  }
+
+  .main-container::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 10px;
+    right: 10px;
+    height: 12px;
+    border-left: 2px solid var(--fire-primary);
+    border-right: 2px solid var(--fire-primary);
+    background: linear-gradient(
+      to bottom,
+      transparent 5px,
+      var(--fire-primary) 5px,
+      var(--fire-primary) 7px,
+      transparent 7px
+    );
+    pointer-events: none;
+  }
+
+  .main-container::after {
+    content: "1300 mm";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1px 10px;
+    background-color: var(--bg-paper);
+    border: 2px solid var(--fire-primary);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--navy-anchor);
+    pointer-events: none;
+  }
+}
+
+/* Mốc mặt cắt phân khu 2px */
 #about,
 #projects,
 #contact {
@@ -1660,9 +1726,9 @@ a.contact-row:hover {
   left: 0;
   display: inline-flex;
   align-items: center;
-  padding: 1px 8px;
-  border-left: 2px solid var(--fire-primary);
-  border-bottom: 1px solid rgba(225, 29, 72, 0.35);
+  padding: 2px 9px;
+  border-left: 3px solid var(--fire-primary);
+  border-bottom: 2px solid rgba(225, 29, 72, 0.45);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1670,18 +1736,257 @@ a.contact-row:hover {
   pointer-events: none;
 }
 
-#about::before {
-  content: "SEC-01 ──▶";
+#about::before { content: "SEC-01 ──▶"; }
+#projects::before { content: "SEC-02 ──▶"; }
+#contact::before { content: "SEC-03 ──▶"; }
+
+/* Nới nhịp dọc để thanh thước đo 2px phía trên mọi thẻ luôn thông thoáng */
+.hero-grid { padding-top: 26px; }
+.portrait-wrapper,
+.hero-about-col { position: relative; }
+.quick-contact-box { margin-top: 30px; }
+.card-featured { margin-top: 30px; }
+.system-grid-2x2 { margin-top: 32px; row-gap: 36px; }
+.events-grid-3 { margin-top: 30px; row-gap: 42px; }
+.roadmap-grid-2 { margin-top: 30px; row-gap: 42px; }
+.bridge-banner { margin-top: 52px; }
+
+/* --- THANH THƯỚC ĐO KỸ THUẬT 2PX ĐỒNG BỘ TỪ TRÁI QUA PHẢI --- */
+.portrait-wrapper::before,
+.hero-about-col::before,
+.hero-cv-aside::before,
+.quick-contact-box::before,
+.card-featured::before,
+.system-item-card::before,
+.events-grid-3 > .card-standard::before,
+.roadmap-grid-2 > .card-standard::before,
+.bridge-banner::before {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px solid var(--fire-primary);
+  border-right: 2px solid var(--fire-primary);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 6px,
+    rgba(225, 29, 72, 0.78) 6px,
+    rgba(225, 29, 72, 0.78) 8px,
+    transparent 8px
+  );
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--navy-anchor);
+  text-shadow:
+    -6px 0 0 var(--bg-paper),
+    6px 0 0 var(--bg-paper),
+    0 0 4px var(--bg-paper);
+  pointer-events: none;
+  z-index: 2;
 }
 
-#projects::before {
-  content: "SEC-02 ──▶";
+/* Thông số kích thước theo trình tự Trái -> Phải */
+.portrait-wrapper::before { content: " 310 mm "; }
+.hero-about-col::before { content: " 520 mm "; }
+.hero-cv-aside::before { content: " 410 mm "; }
+.quick-contact-box::before { content: " 520 mm • CONTACT "; }
+.events-grid-3 > .card-standard::before { content: " 415 mm "; }
+.roadmap-grid-2 > .card-standard::before { content: " 635 mm "; }
+.bridge-banner::before { content: " 1300 mm • HANDBOOK "; }
+
+/* Đồng bộ sắc Vàng Đồng 2px cho khối Chạm Crew & 4 ô 2x2 */
+.card-featured.theme-chamcrew::before,
+.system-item-card::before {
+  border-left-color: #B8860B;
+  border-right-color: #B8860B;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 6px,
+    rgba(184, 134, 11, 0.82) 6px,
+    rgba(184, 134, 11, 0.82) 8px,
+    transparent 8px
+  );
+  color: #785312;
 }
 
-#contact::before {
-  content: "SEC-03 ──▶";
+.card-featured.theme-chamcrew::before { content: " 1300 mm • CHẠM CREW "; }
+.system-grid-2x2 > .system-item-card:nth-child(1)::before { content: " 600 mm • SYS-01 "; }
+.system-grid-2x2 > .system-item-card:nth-child(2)::before { content: " 600 mm • SYS-02 "; }
+.system-grid-2x2 > .system-item-card:nth-child(3)::before { content: " 600 mm • SYS-03 "; }
+.system-grid-2x2 > .system-item-card:nth-child(4)::before { content: " 600 mm • SYS-04 "; }
+
+/* --- PHƯƠNG ÁN P2 (TĨNH): VÂN KHẮC GÂN LÁ BO TRÒN LI TI PHỦ BỀ MẶT THẺ --- */
+.arch-portrait-frame,
+.quick-contact-box,
+.events-grid-3 > .card-standard,
+.roadmap-grid-2 > .card-standard {
+  background-image: var(--svg-leaf-red);
+  background-size: 180px 180px;
+  background-repeat: repeat;
 }
 
+.card-featured.theme-chamcrew,
+.system-item-card {
+  background-image: var(--svg-leaf-gold);
+  background-size: 180px 180px;
+  background-repeat: repeat;
+}
+
+.hero-cv-aside {
+  background-image: var(--svg-leaf-coral), linear-gradient(145deg, #13314E 0%, var(--navy-anchor) 100%);
+  background-size: 180px 180px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+.bridge-banner {
+  background-image: var(--svg-leaf-coral), linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-anchor) 60%, var(--navy-border) 100%);
+  background-size: 180px 180px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+/* --- PHƯƠNG ÁN P1 (HOVER): VIỀN GÓC 2PX + RỄ CÂY CÔNG NGHỆ XÂM LẤN --- */
+.arch-portrait-frame,
+.quick-contact-box,
+.hero-cv-aside,
+.card-featured,
+.system-item-card,
+.events-grid-3 > .card-standard,
+.roadmap-grid-2 > .card-standard,
+.bridge-banner {
+  position: relative;
+}
+
+.arch-portrait-frame::after,
+.quick-contact-box::after,
+.hero-cv-aside::after,
+.card-featured::after,
+.system-item-card::after,
+.events-grid-3 > .card-standard::after,
+.roadmap-grid-2 > .card-standard::after,
+.bridge-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--fire-primary);
+  box-shadow: inset 0 0 0 1px rgba(225, 29, 72, 0.25);
+  background-repeat: no-repeat;
+  background-size: min(360px, 95%) auto;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+/* Viền & rễ vàng kim 2px cho khối Chạm Crew & 4 ô 2x2 */
+.card-featured.theme-chamcrew::after,
+.system-item-card::after {
+  border-color: var(--cham-gold-vivid);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+
+/* 1. Ô BÊN TRÁI -> Lan từ góc Trên-Trái (top-left) */
+.arch-portrait-frame::after,
+.events-grid-3 > .card-standard:nth-child(3n+1)::after,
+.roadmap-grid-2 > .card-standard:nth-child(odd)::after {
+  background-image: var(--svg-roots-left-red);
+  background-position: left top;
+  clip-path: circle(0% at 0% 0%);
+}
+
+.system-grid-2x2 > .system-item-card:nth-child(odd)::after {
+  background-image: var(--svg-roots-left-gold);
+  background-position: left top;
+  clip-path: circle(0% at 0% 0%);
+}
+
+.arch-portrait-frame:hover::after,
+.events-grid-3 > .card-standard:nth-child(3n+1):hover::after,
+.roadmap-grid-2 > .card-standard:nth-child(odd):hover::after,
+.system-grid-2x2 > .system-item-card:nth-child(odd):hover::after {
+  opacity: 1;
+  clip-path: circle(150% at 0% 0%);
+}
+
+/* 2. Ô Ở GIỮA & TRẢI NGANG -> Lan từ Trung tâm phía trên (top-center) */
+.quick-contact-box::after,
+.events-grid-3 > .card-standard:nth-child(3n+2)::after,
+.bridge-banner::after {
+  background-image: var(--svg-roots-center-red);
+  background-position: center top;
+  clip-path: circle(0% at 50% 0%);
+}
+
+.card-featured.theme-chamcrew::after {
+  background-image: var(--svg-roots-center-gold);
+  background-position: center top;
+  clip-path: circle(0% at 50% 0%);
+}
+
+.quick-contact-box:hover::after,
+.events-grid-3 > .card-standard:nth-child(3n+2):hover::after,
+.bridge-banner:hover::after,
+.card-featured.theme-chamcrew:hover::after {
+  opacity: 1;
+  clip-path: circle(150% at 50% 0%);
+}
+
+/* 3. Ô BÊN PHẢI -> Lan từ góc Trên-Phải (top-right) */
+.hero-cv-aside::after,
+.events-grid-3 > .card-standard:nth-child(3n)::after,
+.roadmap-grid-2 > .card-standard:nth-child(even)::after {
+  background-image: var(--svg-roots-right-red);
+  background-position: right top;
+  clip-path: circle(0% at 100% 0%);
+}
+
+.system-grid-2x2 > .system-item-card:nth-child(even)::after {
+  background-image: var(--svg-roots-right-gold);
+  background-position: right top;
+  clip-path: circle(0% at 100% 0%);
+}
+
+.hero-cv-aside:hover::after,
+.events-grid-3 > .card-standard:nth-child(3n):hover::after,
+.roadmap-grid-2 > .card-standard:nth-child(even):hover::after,
+.system-grid-2x2 > .system-item-card:nth-child(even):hover::after {
+  opacity: 1;
+  clip-path: circle(150% at 100% 0%);
+}
+
+/* Responsive Mobile: xếp 1 cột -> tự động lan đối xứng từ trung tâm phía trên */
+@media (max-width: 767px) {
+  .arch-portrait-frame::after,
+  .events-grid-3 > .card-standard::after,
+  .roadmap-grid-2 > .card-standard::after,
+  .hero-cv-aside::after {
+    background-image: var(--svg-roots-center-red);
+    background-position: center top;
+    clip-path: circle(0% at 50% 0%);
+  }
+
+  .system-grid-2x2 > .system-item-card::after {
+    background-image: var(--svg-roots-center-gold);
+    background-position: center top;
+    clip-path: circle(0% at 50% 0%);
+  }
+
+  .arch-portrait-frame:hover::after,
+  .events-grid-3 > .card-standard:hover::after,
+  .roadmap-grid-2 > .card-standard:hover::after,
+  .hero-cv-aside:hover::after,
+  .system-grid-2x2 > .system-item-card:hover::after {
+    opacity: 1;
+    clip-path: circle(150% at 50% 0%);
+  }
+}
+
+/* Khung tên bản vẽ cuối trang (Title Block 2px) */
 .site-footer {
   padding-bottom: 92px;
 }
@@ -1693,16 +1998,16 @@ a.contact-row:hover {
 }
 
 .site-footer::after {
-  content: "DWG: COI-NGUON-141  |  SCALE 1.1:1  |  UNIT: MM";
+  content: "DWG: COI-NGUON-142  |  SCALE 1.1:1  |  UNIT: MM";
   position: absolute;
   bottom: 22px;
   right: 0;
   padding: 5px 12px;
-  border: 1px solid rgba(197, 155, 39, 0.55);
-  background-color: rgba(246, 241, 231, 0.92);
+  border: 2px solid var(--fire-primary);
+  background-color: var(--bg-paper);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #8C661F;
+  color: var(--navy-anchor);
   pointer-events: none;
 }
