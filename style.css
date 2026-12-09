@@ -1,6 +1,6 @@
 /* ============================================================================
-   STYLE.CSS — KHANG TIÊN PHONG (V1.3.8 +10% SCALE & EMERALD-FIRE • 60FPS)
-   Cá nhân: Lửa đỏ hồng + Chữ ngọc lục bảo => Ngọc lục bảo + Chữ vàng đồng sáng
+   STYLE.CSS — KHANG TIÊN PHONG (V1.3.9 +10% SCALE & M2 FIRE-NAVY • 60FPS)
+   Cá nhân: Đỏ Lửa Hồng + Chữ Trắng Kem => Xanh Hải Quân #102A43 + Chữ Hồng San Hô
    Chạm Crew: Vàng kim #F5C518 => Xanh Navy 3 điểm + Chữ Vàng #F5C518
    ============================================================================ */
 
@@ -12,21 +12,16 @@
   --ink-charcoal: #1E1B18;
   --ink-muted: #5C554C;
 
-  /* Nhận diện Khang Tiên Phong (Lửa Đỏ Hồng <-> Ngọc Lục Bảo & Vàng Đồng Sáng) */
+  /* Nhận diện Khang Tiên Phong (Phương án M2: Đỏ Lửa Hồng <-> Xanh Hải Quân Trầm) */
   --fire-light: #FB7185;
   --fire-primary: #E11D48;
   --fire-mid: #BE123C;
   --fire-deep: #9F1239;
-  --emerald-bright: #6EE7B7;
-  --emerald-light: #10B981;
-  --emerald-primary: #059669;
-  --emerald-deep: #047857;
-  --emerald-dark: #065F46;
-  --bronze-gold-bright: #F7D97E;
   --on-fire: #FCF9F2;
   --solar-amber: #D97706;
 
-  /* Khối neo mặc định */
+  /* Khối neo & Nền chuyển sắc Hải Quân Trầm */
+  --navy-deep: #0B1D2E;
   --navy-anchor: #102A43;
   --navy-border: #1E3A5F;
   --navy-pill: #183654;
@@ -605,7 +600,7 @@ img {
   left: 155%;
 }
 
-/* Nút Hành Động Cá Nhân: Nền Lửa Đỏ Hồng + Chữ Ngọc Lục Bảo => Nền Ngọc Lục Bảo + Chữ Vàng Đồng Sáng */
+/* Nút Hành Động Cá Nhân — Phương án M2 (Đỏ Lửa Hồng -> Xanh Hải Quân Trầm + Chữ Hồng San Hô) */
 .btn-fire-primary {
   position: relative;
   isolation: isolate;
@@ -618,14 +613,13 @@ img {
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--fire-deep);
   background: linear-gradient(135deg, var(--fire-light) 0%, var(--fire-primary) 55%, var(--fire-mid) 100%);
-  color: var(--emerald-bright);
-  text-shadow: 0 1px 2px rgba(136, 19, 55, 0.65);
+  color: var(--on-fire);
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
-  transition: color var(--transition-swap), border-color var(--transition-swap), text-shadow var(--transition-swap), transform var(--transition-fast);
+  transition: color var(--transition-swap), border-color var(--transition-swap), transform var(--transition-fast);
 }
 
 .btn-fire-primary::before {
@@ -633,7 +627,7 @@ img {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(135deg, var(--emerald-light) 0%, var(--emerald-primary) 55%, var(--emerald-deep) 100%);
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-anchor) 55%, var(--navy-border) 100%);
   opacity: 0;
   transition: opacity var(--transition-swap);
   z-index: -1;
@@ -646,9 +640,8 @@ img {
 }
 
 .btn-fire-primary:hover {
-  border-color: var(--bronze-gold-bright);
-  color: var(--bronze-gold-bright);
-  text-shadow: 0 1px 2px rgba(4, 120, 87, 0.55);
+  border-color: var(--fire-light);
+  color: var(--fire-light);
   transform: translateY(-2px);
 }
 
@@ -1235,26 +1228,26 @@ a.btn-post-link:active {
   color: var(--ink-muted);
 }
 
-/* Bridge Banner to Handbook (Ngọc Lục Bảo & Điểm Nhấn Lửa Đỏ + Vàng Đồng Sáng) */
+/* Bridge Banner to Handbook (Phương án M2: Xanh Hải Quân Trầm & Đỏ Lửa Hồng) */
 .bridge-banner {
   margin-top: 35px;
   padding: 26px;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--emerald-light);
+  border: 1px solid var(--navy-border);
   border-left: 5px solid var(--fire-primary);
-  background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald-deep) 55%, var(--emerald-primary) 100%);
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-anchor) 60%, var(--navy-border) 100%);
   color: var(--on-fire);
   cursor: pointer;
   transition: border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .bridge-banner:hover {
-  border-color: var(--bronze-gold-bright);
+  border-color: var(--fire-light);
   transform: translateY(-2px);
 }
 
 .bridge-banner .eyebrow-fire {
-  color: var(--bronze-gold-bright);
+  color: var(--fire-light);
 }
 
 .bridge-banner-title {
@@ -1351,15 +1344,14 @@ a.btn-post-link:active {
 }
 
 .filter-pill:hover {
-  border-color: var(--emerald-primary);
-  color: var(--emerald-deep);
+  border-color: var(--navy-anchor);
+  color: var(--navy-anchor);
 }
 
 .filter-pill.is-selected {
   border-color: var(--fire-deep);
   background: linear-gradient(135deg, var(--fire-light) 0%, var(--fire-primary) 55%, var(--fire-mid) 100%);
-  color: var(--emerald-bright);
-  text-shadow: 0 1px 2px rgba(136, 19, 55, 0.65);
+  color: var(--on-fire);
 }
 
 .handbook-container {
