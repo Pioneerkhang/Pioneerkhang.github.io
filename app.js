@@ -208,7 +208,8 @@ const isTopTarget =
 
   // 4. Khởi chạy khi DOM sẵn sàng
   document.addEventListener("DOMContentLoaded", function () {
-    initPortraitPhoto();
+initPortraitPhoto();
+    initChamCrewFolder();
     renderHandbookPosts();
 
     document.querySelectorAll(".nav-link").forEach(function (btn) {
@@ -286,12 +287,39 @@ const isTopTarget =
       }
     });
   });
+
+  /* ==========================================================================
+     TỆP HỒ SƠ CHẠM CREW (001 - 004): Chuyển trang tài liệu ngay tại chỗ
+     ========================================================================== */
+  function initChamCrewFolder() {
+    const tabs = document.querySelectorAll("[data-folder-tab]");
+    const panels = document.querySelectorAll("[data-folder-panel]");
+    if (!tabs.length || !panels.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        const targetCode = tab.getAttribute("data-folder-tab");
+
+        tabs.forEach(function (t) {
+          const isMatch = t === tab;
+          t.classList.toggle("is-active", isMatch);
+          t.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+
+        panels.forEach(function (panel) {
+          const isMatch = panel.getAttribute("data-folder-panel") === targetCode;
+          panel.classList.toggle("is-hidden", !isMatch);
+        });
+      });
+    });
+  }
+
   /* ==========================================================================
      SCROLL SPY: Tự động sáng màu, gạch chân & phóng to 15% mục Menu khi cuộn
      ========================================================================== */
   (function initNavScrollSpy() {
-    const homeView = document.getElementById("home");
-    const sectionIds = ["about", "projects", "contact"];
+    const homeView = document.getElementById("view-home");
+    const sectionIds = ["hero-section", "projects-section", "contact-footer"];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -307,7 +335,7 @@ const isTopTarget =
 
     if (!sections.length || !sectionNavLinks.length) return;
 
-    let currentSectionId = "about";
+    let currentSectionId = "hero-section";
 
     function isHomeActive() {
       if (!homeView) return true;
@@ -347,7 +375,6 @@ const isTopTarget =
 
     sections.forEach((sec) => observer.observe(sec));
 
-    // Giữ sáng mục "Liên hệ" khi cuộn chạm đáy trang
     window.addEventListener(
       "scroll",
       () => {
@@ -355,14 +382,13 @@ const isTopTarget =
         const nearBottom =
           window.innerHeight + window.scrollY >=
           document.documentElement.scrollHeight - 24;
-        if (nearBottom && sections.some((s) => s.id === "contact")) {
-          setActiveSectionNav("contact");
+        if (nearBottom && sections.some((s) => s.id === "contact-footer")) {
+          setActiveSectionNav("contact-footer");
         }
       },
       { passive: true }
     );
 
-    // Đồng bộ trạng thái khi bấm chuyển qua lại giữa Trang chủ và Cẩm nang & Blog
     document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
       link.addEventListener("click", () => {
         const navTarget = link.dataset.navTarget;
