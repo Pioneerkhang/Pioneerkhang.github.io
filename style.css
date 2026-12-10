@@ -1217,19 +1217,19 @@ max-width: 100%;
   transition: opacity var(--transition-fast), transform var(--transition-fast);
 }
 
-/* Bảng 5 màu bìa cứng đậm đồng bộ giữa Tai bìa & Ruột giấy (V2.3.4) */
+/* Bảng 5 màu bìa cứng đậm đồng bộ giữa Tai bìa & Ruột giấy (V2.3.5) */
 .cham-folder-wrapper {
-  --sheet-bg: #A9C2B3;
+  --sheet-bg: #EDA2B1;
 }
 
-.cham-folder-wrapper[data-active-folder="001"] { --sheet-bg: #A9C2B3; }
+.cham-folder-wrapper[data-active-folder="001"] { --sheet-bg: #EDA2B1; }
 .cham-folder-wrapper[data-active-folder="002"] { --sheet-bg: #DFCFA8; }
 .cham-folder-wrapper[data-active-folder="003"] { --sheet-bg: #A8C2D1; }
-.cham-folder-wrapper[data-active-folder="004"] { --sheet-bg: #D9B29C; }
+.cham-folder-wrapper[data-active-folder="004"] { --sheet-bg: #A7CFCB; }
 .cham-folder-wrapper[data-active-folder="005"] { --sheet-bg: #D8C38E; }
 
 .folder-tab[data-folder-tab="001"] {
-  background-color: #A9C2B3;
+  background-color: #EDA2B1;
   color: #181511;
 }
 
@@ -1244,12 +1244,12 @@ max-width: 100%;
 }
 
 .folder-tab[data-folder-tab="004"] {
-  background-color: #D9B29C;
+  background-color: #A7CFCB;
   color: #181511;
 }
 
 .folder-tab[data-folder-tab="005"] {
-  background-color: #D8C38E;
+  background-color: #C5B9D6;
   color: #181511;
 }
 
