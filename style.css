@@ -1082,7 +1082,7 @@ max-width: 100%;
   padding: 11px 13px;
   border-radius: 6px;
   border: 1px solid var(--archival-line);
-  background-color: rgba(255, 252, 244, 0.35);
+  background-color: rgba(255, 252, 244, 0.56);
   box-shadow: none;
   font-size: 12.5px;
   line-height: 1.45;
@@ -1155,7 +1155,7 @@ max-width: 100%;
   padding: 4px 10px;
   border-radius: 5px;
   border: 1px solid var(--archival-line-strong);
-  background-color: rgba(255, 252, 244, 0.45);
+  background-color: rgba(255, 252, 244, 0.62);
   box-shadow: none;
   font-size: 11.5px;
 }
@@ -1217,25 +1217,40 @@ max-width: 100%;
   transition: opacity var(--transition-fast), transform var(--transition-fast);
 }
 
-/* 4 màu bìa hồ sơ lưu trữ lấy cảm hứng từ mẫu bìa cứng cổ điển */
+/* Bảng 5 màu bìa cứng đậm đồng bộ giữa Tai bìa & Ruột giấy (V2.3.4) */
+.cham-folder-wrapper {
+  --sheet-bg: #A9C2B3;
+}
+
+.cham-folder-wrapper[data-active-folder="001"] { --sheet-bg: #A9C2B3; }
+.cham-folder-wrapper[data-active-folder="002"] { --sheet-bg: #DFCFA8; }
+.cham-folder-wrapper[data-active-folder="003"] { --sheet-bg: #A8C2D1; }
+.cham-folder-wrapper[data-active-folder="004"] { --sheet-bg: #D9B29C; }
+.cham-folder-wrapper[data-active-folder="005"] { --sheet-bg: #D8C38E; }
+
 .folder-tab[data-folder-tab="001"] {
-  background-color: #485E4B;
-  color: #F3EFE4;
+  background-color: #A9C2B3;
+  color: #181511;
 }
 
 .folder-tab[data-folder-tab="002"] {
-  background-color: #EDE6D3;
-  color: #1E1B16;
+  background-color: #DFCFA8;
+  color: #181511;
 }
 
 .folder-tab[data-folder-tab="003"] {
-  background-color: #BACCD0;
-  color: #17252B;
+  background-color: #A8C2D1;
+  color: #181511;
 }
 
 .folder-tab[data-folder-tab="004"] {
-  background-color: #9A5237;
-  color: #F7F1E5;
+  background-color: #D9B29C;
+  color: #181511;
+}
+
+.folder-tab[data-folder-tab="005"] {
+  background-color: #D8C38E;
+  color: #181511;
 }
 
 .folder-tab:hover {
@@ -1255,7 +1270,7 @@ max-width: 100%;
   right: 0;
   bottom: -2px;
   height: 3px;
-  background-color: #EDE6D3;
+  background-color: var(--sheet-bg);
 }
 
 .folder-tab-code {
@@ -1263,7 +1278,7 @@ max-width: 100%;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.07em;
-  opacity: 0.88;
+  opacity: 0.85;
 }
 
 .folder-tab-label {
@@ -1277,15 +1292,10 @@ max-width: 100%;
   z-index: 1;
   border: 1px solid var(--archival-line-strong);
   border-radius: 0 0 10px 10px;
-  background-color: #EDE6D3;
+  background-color: var(--sheet-bg);
   background-image: var(--paper-grain);
   padding: 14px 16px;
-}
-
-@media (min-width: 768px) {
-  .folder-sheet {
-    padding: 16px 18px;
-  }
+  transition: background-color 180ms ease;
 }
 
 .folder-panel {
@@ -2172,11 +2182,6 @@ a.contact-row:hover {
 /* ============================================================================
    TAB 005 — Lưới 5 Dấu Ấn Sự Kiện bên trong Tập Hồ Sơ 02A (V2.2.1)
    ============================================================================ */
-.folder-tab[data-folder-tab="005"] {
-  background-color: #536878;
-  color: #F3EFE4;
-}
-
 .archive-events-grid {
   display: grid;
   grid-template-columns: 1fr;
