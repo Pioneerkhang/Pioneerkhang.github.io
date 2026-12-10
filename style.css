@@ -1249,7 +1249,7 @@ max-width: 100%;
 }
 
 .folder-tab[data-folder-tab="005"] {
-  background-color: #C5B9D6;
+  background-color: #D8C38E;
   color: #181511;
 }
 
@@ -2230,4 +2230,34 @@ a.contact-row:hover {
 .archive-event-item .body-text-muted {
   font-size: 12px;
   line-height: 1.45;
+}
+
+/* ============================================================================
+   V2.3.6 — Câu dẫn CTA & 3 nút góc bo 6px đồng bộ tập hồ sơ 02A
+   ============================================================================ */
+.dossier-footer-lead {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(42, 36, 29, 0.22);
+  font-size: 14.5px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: #181511;
+}
+
+.dossier-footer-lead + .card-featured-footer {
+  margin-top: 12px;
+  padding-top: 0;
+  border-top: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dossier-footer-lead + .card-featured-footer a {
+  border-radius: 6px !important;
+  border: 1px solid rgba(42, 36, 29, 0.38);
+  padding: 9px 16px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
