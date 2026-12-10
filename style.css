@@ -381,17 +381,20 @@ img {
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 3fr 5fr 4fr;
-    gap: 28px 35px;
-    align-items: start;
+    gap: 28px 36px;
+    align-items: stretch;
   }
 
   .hero-cv-aside {
     grid-column: 3;
     grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 }
 
-/* Dải chia sẻ & Nguyên tắc làm việc dưới Cột 1–2 (Principle 6 • V2.3.1) */
+/* Dải chia sẻ & Nguyên tắc làm việc dưới Cột 1–2 (Principle 6 • V2.3.3) */
 .hero-story-split {
   padding-top: 22px;
   border-top: 1px solid var(--border-warm);
@@ -405,6 +408,7 @@ img {
     grid-column: 1 / 3;
     grid-template-columns: 1.35fr 1fr;
     gap: 28px;
+    align-self: end;
   }
 
   .story-principles-col {
@@ -943,7 +947,7 @@ img {
 /* Vân bìa cứng mịn sợi li ti (hết hiệu ứng nhàu giấy, giảm 10% độ gắt, 60fps) */
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.22  0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0.30 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%233b3123' filter='url(%23g)'/%3E%3C/svg%3E");
 
-max-width: 980px;
+max-width: 100%;
   margin-left: auto;
   margin-right: auto;
   padding: 20px 22px;
@@ -965,8 +969,8 @@ max-width: 980px;
 
 /* Tai bìa chính 02A liền một mảnh duy nhất với thân hồ sơ */
 .dossier-cover-wrapper {
-  max-width: 980px;
-  margin: 0 auto 35px;
+  max-width: 100%;
+  margin: 0 0 36px;
 }
 
 .dossier-cover-wrapper .card-featured.theme-chamcrew {
