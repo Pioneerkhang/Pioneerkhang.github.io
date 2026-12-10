@@ -289,7 +289,7 @@ initPortraitPhoto();
   });
 
 /* ==========================================================================
-     TỆP HỒ SƠ CHẠM CREW (001 - 005): Chuyển trang & đồng bộ màu giấy (V2.3.5)
+     TỆP HỒ SƠ CHẠM CREW (001 - 005): Chuyển trang 2 nhịp 500ms (220ms / 280ms)
      ========================================================================== */
   function initChamCrewFolder() {
     const tabs = document.querySelectorAll("[data-folder-tab]");
@@ -299,11 +299,15 @@ initPortraitPhoto();
       document.querySelector("[data-active-folder]");
     if (!tabs.length || !panels.length) return;
 
+    let folderSwitchTimer = null;
+
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         const targetCode = tab.getAttribute("data-folder-tab");
+        if (!targetCode || tab.classList.contains("is-active")) return;
 
-        if (folderWrapper && targetCode) {
+        // 0ms: Cập nhật trạng thái tai bìa & đồng bộ màu nền khung giấy
+        if (folderWrapper) {
           folderWrapper.setAttribute("data-active-folder", targetCode);
         }
 
@@ -313,10 +317,37 @@ initPortraitPhoto();
           t.setAttribute("aria-selected", isMatch ? "true" : "false");
         });
 
-        panels.forEach(function (panel) {
-          const isMatch = panel.getAttribute("data-folder-panel") === targetCode;
-          panel.classList.toggle("is-hidden", !isMatch);
+        const currentPanel = Array.from(panels).find(function (p) {
+          return !p.classList.contains("is-hidden");
         });
+        const nextPanel = Array.from(panels).find(function (p) {
+          return p.getAttribute("data-folder-panel") === targetCode;
+        });
+
+        if (!nextPanel) return;
+        if (folderSwitchTimer) clearTimeout(folderSwitchTimer);
+
+        // Nhịp 1 (0ms -> 220ms): Mờ nhanh trang cũ (ease-out)
+        if (currentPanel && currentPanel !== nextPanel) {
+          currentPanel.classList.add("is-fading-out");
+        }
+
+        // Nhịp 2 (220ms -> 500ms): Tráo trang mới & hiện êm (0.28s ease-in-out)
+        folderSwitchTimer = setTimeout(function () {
+          panels.forEach(function (p) {
+            p.classList.add("is-hidden");
+            p.classList.remove("is-fading-out");
+          });
+
+          nextPanel.classList.add("is-fading-out");
+          nextPanel.classList.remove("is-hidden");
+
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              nextPanel.classList.remove("is-fading-out");
+            });
+          });
+        }, 220);
       });
     });
   }
