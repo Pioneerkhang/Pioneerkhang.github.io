@@ -132,6 +132,27 @@ img {
   margin: 0 auto;
   padding: 0 26px;
 }
+.section-block {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-warm);
+  scroll-margin-top: 86px;
+}
+
+@media (min-width: 768px) {
+  .section-block {
+    padding: 62px 0;
+  }
+}
+
+.subsection-block {
+  margin-bottom: 58px;
+}
+
+@media (min-width: 768px) {
+  .subsection-block {
+    margin-bottom: 72px;
+  }
+}
 
 /* 3. Sticky Neumorphic Header (Solid background, 0 blur for 60fps) */
 .site-header {
