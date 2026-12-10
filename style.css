@@ -126,58 +126,11 @@ img {
   border: 0;
 }
 
-/* 2. Layout Container (+10% Scale & Bio-Root Blueprint Rails) */
+/* 2. Layout Container (+10% Scale) */
 .main-container {
-  position: relative;
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 26px;
-}
-
-@media (min-width: 1024px) {
-  .main-container {
-    padding-top: 34px;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221300%22%20height=%22360%22%20viewBox=%220%200%201300%20360%22%3E%20%3Cg%20fill=%22none%22%20stroke=%22%23C59B27%22%20stroke-width=%221%22%3E%20%3Cline%20x1=%2210%22%20y1=%220%22%20x2=%2210%22%20y2=%22360%22%20stroke-opacity=%220.34%22/%3E%20%3Cpolyline%20points=%2210,56%203,63%203,128%22%20stroke-opacity=%220.42%22/%3E%20%3Crect%20x=%221.5%22%20y=%22128%22%20width=%223%22%20height=%223%22%20stroke-opacity=%220.5%22/%3E%20%3Cpolyline%20points=%2210,185%2019,194%2019,262%2014,267%22%20stroke-opacity=%220.32%22/%3E%20%3Crect%20x=%2212.5%22%20y=%22267%22%20width=%223%22%20height=%223%22%20stroke-opacity=%220.45%22/%3E%20%3Cline%20x1=%226%22%20y1=%2228%22%20x2=%2214%22%20y2=%2228%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%226%22%20y1=%22156%22%20x2=%2214%22%20y2=%22156%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%226%22%20y1=%22312%22%20x2=%2214%22%20y2=%22312%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%221290%22%20y1=%220%22%20x2=%221290%22%20y2=%22360%22%20stroke-opacity=%220.34%22/%3E%20%3Cpolyline%20points=%221290,84%201297,91%201297,158%22%20stroke-opacity=%220.42%22/%3E%20%3Crect%20x=%221295.5%22%20y=%22158%22%20width=%223%22%20height=%223%22%20stroke-opacity=%220.5%22/%3E%20%3Cpolyline%20points=%221290,210%201281,219%201281,288%201286,293%22%20stroke-opacity=%220.32%22/%3E%20%3Crect%20x=%221284.5%22%20y=%22293%22%20width=%223%22%20height=%223%22%20stroke-opacity=%220.45%22/%3E%20%3Cline%20x1=%221286%22%20y1=%2244%22%20x2=%221294%22%20y2=%2244%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%221286%22%20y1=%22180%22%20x2=%221294%22%20y2=%22180%22%20stroke-opacity=%220.4%22/%3E%20%3Cline%20x1=%221286%22%20y1=%22332%22%20x2=%221294%22%20y2=%22332%22%20stroke-opacity=%220.4%22/%3E%20%3C/g%3E%20%3C/svg%3E");
-    background-repeat: repeat-y;
-    background-position: center top;
-    background-size: 1300px 360px;
-  }
-
-  .main-container::before {
-    content: "";
-    position: absolute;
-    top: 18px;
-    left: 10px;
-    right: 10px;
-    height: 10px;
-    border-left: 1px solid rgba(197, 155, 39, 0.55);
-    border-right: 1px solid rgba(197, 155, 39, 0.55);
-    background: linear-gradient(
-      to bottom,
-      transparent 4.5px,
-      rgba(197, 155, 39, 0.45) 4.5px,
-      rgba(197, 155, 39, 0.45) 5.5px,
-      transparent 5.5px
-    );
-    pointer-events: none;
-  }
-
-  .main-container::after {
-    content: "1300 mm";
-    position: absolute;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 1px 10px;
-    background-color: var(--bg-paper);
-    border: 1px solid rgba(197, 155, 39, 0.45);
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #8C661F;
-    pointer-events: none;
-  }
 }
 
 /* 3. Sticky Neumorphic Header (Solid background, 0 blur for 60fps) */
@@ -662,18 +615,6 @@ img {
 
 .metallic-sheen:hover::after {
   left: 135%;
-}
-
-.btn-cham-primary.metallic-sheen::after,
-.btn-cham-secondary.metallic-sheen::after {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(245, 197, 24, 0.22) 65%,
-    rgba(255, 243, 176, 0.95) 94%,
-    #FFFFFF 100%
-  );
-  border-right-color: var(--cham-gold-bright);
 }
 
 /* Nút Hành Động Cá Nhân — Phương án M2 + Nổi/Lún Neumorphism */
@@ -1166,10 +1107,6 @@ a.btn-post-link:hover::after {
   left: 135%;
 }
 
-a.btn-post-link:hover::after {
-  left: 125%;
-}
-
 @media (min-width: 920px) {
   .btn-post-link {
     width: 100%;
@@ -1656,10 +1593,4 @@ a.contact-row:hover {
 
 .contact-value.is-italic {
   font-style: italic;
-}
-/* 2. Layout Container (+10% Scale) */
-.main-container {
-  max-width: 1300px;
-  margin: 0 auto;
-  padding: 0 26px;
 }
