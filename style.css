@@ -880,12 +880,14 @@ img {
   --neu-raised-sm: none;
   --neu-pressed: none;
 
-  /* Vân giấy sần sợi mịn bằng Inline SVG feTurbulence (0 request, 60fps) */
---paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.38' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.20  0 0 0 0 0.16  0 0 0 0 0.10  0 0 0 0.42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%2333291c' filter='url(%23g)'/%3E%3C/svg%3E");  max-width: 980px;
+/* Vân bìa cứng mịn sợi li ti (hết hiệu ứng nhàu giấy, giảm 10% độ gắt, 60fps) */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.22  0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0.30 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%233b3123' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  max-width: 980px;
   margin-left: auto;
   margin-right: auto;
   padding: 20px 22px;
-  border-radius: 14px;
+  border-radius: 0 14px 14px 14px;
   border: 1px solid var(--archival-line-strong);
   border-top: 3px solid var(--cham-gold-vivid);
   background-color: var(--bg-paper);
@@ -896,13 +898,59 @@ img {
 
 @media (min-width: 768px) {
   .card-featured.theme-chamcrew {
-    padding: 24px 28px;
+    padding: 22px 26px;
   }
 }
 
-/* Thu gọn đồng bộ ~23% (giảm 10% cũ + 15% mới) riêng bên trong Chạm Crew */
+/* Tai bìa chính 02A nhô lên ở góc trái nối liền thân hồ sơ */
+.dossier-cover-wrapper {
+  max-width: 980px;
+  margin: 0 auto 35px;
+}
+
+.dossier-cover-wrapper .card-featured.theme-chamcrew {
+  margin-bottom: 0;
+}
+
+.dossier-cover-tab {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 22px 11px 18px;
+  border: 1px solid rgba(42, 36, 29, 0.55);
+  border-bottom: none;
+  border-radius: 12px 24px 0 0;
+  background-color: #DFD6BE;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.22  0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0.30 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%233b3123' filter='url(%23g)'/%3E%3C/svg%3E");
+  position: relative;
+  z-index: 2;
+  margin-bottom: -1px;
+}
+
+.dossier-cover-tab .eyebrow-fire {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--cham-bronze-text);
+  margin-bottom: 1px;
+}
+
+.dossier-cover-tab .dossier-cover-title {
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #1E1B16;
+}
+
+@media (min-width: 768px) {
+  .dossier-cover-tab .dossier-cover-title {
+    font-size: 20px;
+  }
+}
+
 .card-featured.theme-chamcrew .card-featured-header {
   margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--archival-line-strong);
 }
 
 .card-featured.theme-chamcrew .eyebrow-fire,
@@ -931,30 +979,34 @@ img {
   margin-top: 3px;
 }
 
-/* Hộp Kết quả tác động: Viền nét 1px gọn gàng */
+/* Phiếu tóm tắt Kết quả tác động: Nét vẽ kỹ thuật 1px đồng bộ bìa hồ sơ */
 .card-featured.theme-chamcrew .result-highlight-box {
-  border: 1px solid rgba(213, 179, 112, 0.65);
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--cham-midnight) 0%, var(--cham-navy) 55%, var(--cham-steel) 100%);
+  position: relative;
+  border: 1px solid var(--archival-line-strong);
+  border-left: 4px solid var(--cham-navy);
+  border-radius: 4px;
+  background-color: rgba(16, 26, 44, 0.92);
+  background-image: var(--paper-grain);
   box-shadow: none;
-  padding: 12px 15px;
+  padding: 11px 15px;
   margin-bottom: 16px;
   color: var(--cham-cream);
 }
 
 .card-featured.theme-chamcrew .result-highlight-box .eyebrow-fire {
+  font-family: var(--font-mono);
   color: var(--cham-gold-vivid);
 }
 
 .card-featured.theme-chamcrew .result-highlight-box .result-metric-text {
   font-size: 13.5px;
-  line-height: 1.42;
+  line-height: 1.45;
   color: var(--cham-cream);
 }
 
 @media (min-width: 768px) {
   .card-featured.theme-chamcrew .result-highlight-box .result-metric-text {
-    font-size: 15px;
+    font-size: 14.5px;
   }
 }
 
