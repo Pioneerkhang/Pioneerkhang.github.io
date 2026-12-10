@@ -288,17 +288,24 @@ initPortraitPhoto();
     });
   });
 
-  /* ==========================================================================
-     TỆP HỒ SƠ CHẠM CREW (001 - 004): Chuyển trang tài liệu ngay tại chỗ
+/* ==========================================================================
+     TỆP HỒ SƠ CHẠM CREW (001 - 005): Chuyển trang & đồng bộ màu giấy (V2.3.5)
      ========================================================================== */
   function initChamCrewFolder() {
     const tabs = document.querySelectorAll("[data-folder-tab]");
     const panels = document.querySelectorAll("[data-folder-panel]");
+    const folderWrapper =
+      document.querySelector(".cham-folder-wrapper") ||
+      document.querySelector("[data-active-folder]");
     if (!tabs.length || !panels.length) return;
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         const targetCode = tab.getAttribute("data-folder-tab");
+
+        if (folderWrapper && targetCode) {
+          folderWrapper.setAttribute("data-active-folder", targetCode);
+        }
 
         tabs.forEach(function (t) {
           const isMatch = t === tab;
@@ -407,13 +414,3 @@ initPortraitPhoto();
     setActiveSectionNav(currentSectionId);
   })();
 })();
-
-/* Đồng bộ màu nền folder-sheet theo tab đang chọn (V2.3.4) */
-document.querySelectorAll('.cham-folder-wrapper [data-folder-tab]').forEach((tabBtn) => {
-  tabBtn.addEventListener('click', () => {
-    const wrapper = tabBtn.closest('.cham-folder-wrapper');
-    if (wrapper) {
-      wrapper.setAttribute('data-active-folder', tabBtn.getAttribute('data-folder-tab'));
-    }
-  });
-});
