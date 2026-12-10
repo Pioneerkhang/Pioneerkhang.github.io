@@ -1226,7 +1226,7 @@ max-width: 100%;
 .cham-folder-wrapper[data-active-folder="002"] { --sheet-bg: #DFCFA8; }
 .cham-folder-wrapper[data-active-folder="003"] { --sheet-bg: #A8C2D1; }
 .cham-folder-wrapper[data-active-folder="004"] { --sheet-bg: #A7CFCB; }
-.cham-folder-wrapper[data-active-folder="005"] { --sheet-bg: #D8C38E; }
+.cham-folder-wrapper[data-active-folder="005"] { --sheet-bg: #C5B9D6; }
 
 .folder-tab[data-folder-tab="001"] {
   background-color: #EDA2B1;
