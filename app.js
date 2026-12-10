@@ -407,3 +407,13 @@ initPortraitPhoto();
     setActiveSectionNav(currentSectionId);
   })();
 })();
+
+/* Đồng bộ màu nền folder-sheet theo tab đang chọn (V2.3.4) */
+document.querySelectorAll('.cham-folder-wrapper [data-folder-tab]').forEach((tabBtn) => {
+  tabBtn.addEventListener('click', () => {
+    const wrapper = tabBtn.closest('.cham-folder-wrapper');
+    if (wrapper) {
+      wrapper.setAttribute('data-active-folder', tabBtn.getAttribute('data-folder-tab'));
+    }
+  });
+});
