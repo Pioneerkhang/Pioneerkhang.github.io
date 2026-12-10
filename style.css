@@ -1,39 +1,40 @@
 /* ============================================================================
-   STYLE.CSS — KHANG TIÊN PHONG (V1.4.0-Neumorphism • Phương án N2 • 60FPS)
-   Nền giấy kem #F6F1E7 nổi khối Neumorphism + 3 khối neo Hải Quân tương phản
-   Menu: Giữ màu + gạch chân + phóng to 15% khi hover/scroll | Lún chìm khi nhấn
+   STYLE.CSS — KHANG TIÊN PHONG (V2.0.0-PrussianDark • Tỷ lệ 60-30-10 • 60FPS)
+   60% Nền xanh Prussian #0D2137 | 30% Thẻ nổi & khối neo #081626 | 10% Đỏ Lửa #F43F5E
+   Giữ nguyên 100% bố cục, hiệu ứng nút & khối nhận diện Chạm Crew từ V1.4.5
    ============================================================================ */
 
 :root {
-  --bg-paper: #F6F1E7;
-  --surface-card: #FCF9F2;
-  --inset-warm: #EAE2D3;
-  --border-warm: #DCD3C4;
-  --ink-charcoal: #1E1B18;
-  --ink-muted: #5C554C;
+  /* 60% Nền chính & 30% Bề mặt nổi / chìm xanh Prussian Cyanotype */
+  --bg-paper: #0D2137;
+  --surface-card: #122C47;
+  --inset-warm: #091828;
+  --border-warm: #1D3B5B;
+  --ink-charcoal: #F1F5F9;
+  --ink-muted: #9FB3C8;
 
-  /* Hệ bóng đổ Neumorphism mềm (nguồn sáng trên-trái, 60fps) */
-  --neu-edge: rgba(255, 255, 255, 0.72);
-  --neu-raised: 8px 8px 18px rgba(186, 175, 158, 0.48), -8px -8px 18px rgba(255, 255, 255, 0.88);
-  --neu-raised-sm: 4px 4px 10px rgba(186, 175, 158, 0.45), -4px -4px 10px rgba(255, 255, 255, 0.85);
-  --neu-pressed: inset 3px 3px 7px rgba(176, 165, 148, 0.55), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
-  --neu-navy-raised: 10px 10px 22px rgba(176, 165, 148, 0.55), -6px -6px 16px rgba(255, 255, 255, 0.75);
+  /* Hệ bóng đổ Dark Neumorphism mềm (nguồn sáng xanh lam trên-trái, 60fps) */
+  --neu-edge: rgba(125, 179, 226, 0.16);
+  --neu-raised: 8px 8px 18px rgba(4, 12, 22, 0.65), -6px -6px 14px rgba(24, 56, 88, 0.45);
+  --neu-raised-sm: 4px 4px 10px rgba(4, 12, 22, 0.6), -3px -3px 8px rgba(24, 56, 88, 0.42);
+  --neu-pressed: inset 3px 3px 7px rgba(4, 12, 22, 0.72), inset -2px -2px 6px rgba(24, 56, 88, 0.38);
+  --neu-navy-raised: 10px 10px 24px rgba(3, 10, 18, 0.75), -5px -5px 14px rgba(22, 52, 82, 0.4);
 
-  /* Nhận diện Khang Tiên Phong (Phương án M2: Đỏ Lửa Hồng <-> Xanh Hải Quân Trầm) */
-  --fire-light: #FB7185;
-  --fire-primary: #E11D48;
-  --fire-mid: #BE123C;
-  --fire-deep: #9F1239;
-  --on-fire: #FCF9F2;
-  --solar-amber: #D97706;
+  /* 10% Điểm nhấn Đỏ Lửa Hồng Khang Tiên Phong (tăng độ sáng để nổi trên nền tối) */
+  --fire-light: #FDA4AF;
+  --fire-primary: #F43F5E;
+  --fire-mid: #FB7185;
+  --fire-deep: #E11D48;
+  --on-fire: #FFFFFF;
+  --solar-amber: #FBBF24;
 
-  /* Khối neo & Nền chuyển sắc Hải Quân Trầm */
-  --navy-deep: #0B1D2E;
-  --navy-anchor: #102A43;
-  --navy-border: #1E3A5F;
-  --navy-pill: #183654;
+  /* 30% Khối neo sâu (3 điểm nhấn CV, Bridge Banner, Footer CTA) */
+  --navy-deep: #06101C;
+  --navy-anchor: #081626;
+  --navy-border: #1B3B5E;
+  --navy-pill: #132F4C;
 
-  /* Nhận diện Chạm Crew (Chuẩn V3.3.17: Vàng kim <-> Xanh Navy 3 điểm) */
+  /* Nhận diện Chạm Crew (Giữ nguyên 100% chuẩn V3.3.17: Vàng kim <-> Xanh Navy 3 điểm) */
   --cham-gold-bright: #FFE066;
   --cham-gold-vivid: #F5C518;
   --cham-gold-metal: #D4AF37;
@@ -160,8 +161,8 @@ img {
   top: 0;
   z-index: 40;
   background-color: var(--bg-paper);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 6px 18px rgba(186, 175, 158, 0.3);
+  border-bottom: 1px solid var(--neu-edge);
+  box-shadow: 0 6px 18px rgba(4, 12, 22, 0.55);
 }
 
 .header-inner {
@@ -196,7 +197,7 @@ img {
   height: 9px;
   border-radius: var(--radius-pill);
   background-color: var(--fire-primary);
-  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.22);
   flex-shrink: 0;
 }
 
@@ -552,8 +553,7 @@ img {
 .hero-cv-aside {
   border-radius: var(--radius-lg);
   border: 1px solid var(--navy-border);
-  background: linear-gradient(145deg, #13314E 0%, var(--navy-anchor) 100%);
-  box-shadow: var(--neu-navy-raised);
+  background: linear-gradient(145deg, #0E253D 0%, var(--navy-anchor) 100%);  box-shadow: var(--neu-navy-raised);
   color: var(--on-fire);
   padding: 26px;
 }
@@ -858,9 +858,20 @@ img {
   margin-bottom: 18px;
 }
 
-/* Nhận diện riêng khối Chạm Crew (Xanh Navy 3 điểm & Vàng Kim / Vàng Đồng) */
+/* Nhận diện riêng khối Chạm Crew (Giữ nguyên hệ màu sáng + Vàng Kim & Xanh Navy 3 điểm) */
 .card-featured.theme-chamcrew {
+  --bg-paper: #F6F1E7;
+  --surface-card: #FCF9F2;
+  --inset-warm: #EAE2D3;
+  --border-warm: #DCD3C4;
+  --ink-charcoal: #1E1B18;
+  --ink-muted: #5C554C;
+  --neu-edge: rgba(255, 255, 255, 0.72);
+  --neu-raised-sm: 4px 4px 10px rgba(186, 175, 158, 0.45), -4px -4px 10px rgba(255, 255, 255, 0.85);
+  --neu-pressed: inset 3px 3px 7px rgba(176, 165, 148, 0.55), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
   border-top: 4px solid var(--cham-gold-vivid);
+  background-color: var(--bg-paper);
+  color: var(--ink-charcoal);
 }
 
 .card-featured.theme-chamcrew .card-featured-header .eyebrow-fire {
@@ -1009,8 +1020,8 @@ img {
 
 .event-row-header {
   display: none;
-  background-color: rgba(234, 226, 211, 0.55);
-  border-bottom: 1px solid rgba(220, 211, 196, 0.7);
+  background-color: var(--inset-warm);
+  border-bottom: 1px solid var(--border-warm);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1032,7 +1043,7 @@ img {
 }
 
 .event-row-3col + .event-row-3col {
-  border-top: 1px solid rgba(220, 211, 196, 0.65);
+   border-top: 1px solid var(--border-warm);
 }
 
 .event-col-name {
@@ -1580,7 +1591,7 @@ a.btn-post-link:active {
   justify-content: space-between;
   gap: 18px;
   padding: 18px 0;
-  border-bottom: 1px solid rgba(220, 211, 196, 0.75);
+border-bottom: 1px solid var(--border-warm);
   transition: color var(--transition-fast);
 }
 
