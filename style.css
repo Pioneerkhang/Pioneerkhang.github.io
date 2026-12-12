@@ -1,7 +1,7 @@
 /* ============================================================================
-   STYLE.CSS — KHANG TIÊN PHONG (V2.0.0-PrussianDark • Tỷ lệ 60-30-10 • 60FPS)
-   60% Nền xanh Prussian #0D2137 | 30% Thẻ nổi & khối neo #081626 | 10% Đỏ Lửa #F43F5E
-   Giữ nguyên 100% bố cục, hiệu ứng nút & khối nhận diện Chạm Crew từ V1.4.5
+   STYLE.CSS — KHANG TIÊN PHONG (V2.4.2-HeroPositioning • Tỷ lệ 60-30-10 • 60FPS)
+   60% Nền xanh Prussian #143456 | 30% Thẻ nổi & khối neo #0C223B | 10% Đỏ Lửa #F43F5E
+   Giữ nguyên 100% bố cục, hiệu ứng nút & khối nhận diện Chạm Crew
    ============================================================================ */
 
 :root {
@@ -140,6 +140,7 @@ img {
   margin: 0 auto;
   padding: 0 26px;
 }
+
 .section-block {
   padding: 48px 0;
   border-bottom: 1px solid var(--border-warm);
@@ -624,7 +625,8 @@ img {
 .hero-cv-aside {
   border-radius: var(--radius-lg);
   border: 1px solid var(--navy-border);
-  background: linear-gradient(145deg, #0E253D 0%, var(--navy-anchor) 100%);  box-shadow: var(--neu-navy-raised);
+  background: linear-gradient(145deg, #0E253D 0%, var(--navy-anchor) 100%);
+  box-shadow: var(--neu-navy-raised);
   color: var(--on-fire);
   padding: 26px;
 }
@@ -944,10 +946,10 @@ img {
   --neu-raised-sm: none;
   --neu-pressed: none;
 
-/* Vân bìa cứng mịn sợi li ti (hết hiệu ứng nhàu giấy, giảm 10% độ gắt, 60fps) */
+  /* Vân bìa cứng mịn sợi li ti (hết hiệu ứng nhàu giấy, giảm 10% độ gắt, 60fps) */
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.22  0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0.30 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%233b3123' filter='url(%23g)'/%3E%3C/svg%3E");
 
-max-width: 100%;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
   padding: 20px 22px;
@@ -967,7 +969,7 @@ max-width: 100%;
   }
 }
 
-/* Tai bìa chính 02A liền một mảnh duy nhất với thân hồ sơ */
+/* Tai bìa chính liền một mảnh duy nhất với thân hồ sơ */
 .dossier-cover-wrapper {
   max-width: 100%;
   margin: 0 0 36px;
@@ -1180,7 +1182,8 @@ max-width: 100%;
   font-size: 12px;
   box-shadow: none;
 }
-/* Tệp Hồ Sơ Xếp Lớp Có Chiều Sâu & Chuyển Cảnh 2 Nhịp 500ms (V2.3.8) */
+
+/* Tệp Hồ Sơ Xếp Lớp Có Chiều Sâu & Chuyển Cảnh 2 Nhịp 500ms (V2.4.1) */
 .cham-folder-wrapper {
   margin-top: 16px;
 }
@@ -1222,7 +1225,7 @@ max-width: 100%;
     opacity 0.2s ease;
 }
 
-/* Chồng nhẹ các tai bìa từ trái sang phải & dời chữ 002–005 sang phải tránh bị che (V2.3.9) */
+/* Chồng nhẹ các tai bìa từ trái sang phải & dời chữ 002–004 sang phải tránh bị che (V2.4.1) */
 @media (min-width: 920px) {
   .folder-tab {
     margin-right: -10px;
@@ -1406,7 +1409,7 @@ max-width: 100%;
   }
 }
 
-/* Hệ thống tài liệu 2x2 & Bảng danh mục 17 sự kiện 3 cột (Nổi khối Neumorphism) */
+/* Hệ thống tài liệu 2x2 & Bảng danh mục sự kiện 3 cột (Nổi khối Neumorphism) */
 .featured-stack-section {
   padding-top: 26px;
   border-top: 1px solid rgba(220, 211, 196, 0.7);
@@ -1511,7 +1514,7 @@ max-width: 100%;
 }
 
 .event-row-3col + .event-row-3col {
-   border-top: 1px solid var(--border-warm);
+  border-top: 1px solid var(--border-warm);
 }
 
 .event-col-name {
@@ -2059,7 +2062,7 @@ a.btn-post-link:active {
   justify-content: space-between;
   gap: 18px;
   padding: 18px 0;
-border-bottom: 1px solid var(--border-warm);
+  border-bottom: 1px solid var(--border-warm);
   transition: color var(--transition-fast);
 }
 
@@ -2094,6 +2097,7 @@ a.contact-row:hover {
 .contact-value.is-italic {
   font-style: italic;
 }
+
 /* ============================================================================
    ENGINEERING SKILL TREE — Tối giản không hộp lồng hộp (Principle 6 • V2.3.0)
    ============================================================================ */
@@ -2218,7 +2222,7 @@ a.contact-row:hover {
 }
 
 /* ============================================================================
-   TAB 005 — Lưới 5 Dấu Ấn Sự Kiện bên trong Tập Hồ Sơ 02A (V2.2.1)
+   SỰ KIỆN NGOÀI — Lưới 5 Dấu Ấn Sự Kiện & Chứng Nhận Thực Địa (V2.4.1)
    ============================================================================ */
 .archive-events-grid {
   display: grid;
@@ -2271,7 +2275,7 @@ a.contact-row:hover {
 }
 
 /* ============================================================================
-   V2.3.6 — Câu dẫn CTA & 3 nút góc bo 6px đồng bộ tập hồ sơ 02A
+   V2.3.6 — Câu dẫn CTA & 3 nút góc bo 6px đồng bộ tập hồ sơ Chạm Crew
    ============================================================================ */
 .dossier-footer-lead {
   margin-top: 18px;
@@ -2298,4 +2302,37 @@ a.contact-row:hover {
   padding: 9px 16px;
   font-weight: 700;
   letter-spacing: 0.01em;
+}
+
+/* ============================================================================
+   V2.4.2 — Dải nhãn công cụ tối giản & Từ khóa định vị Hero
+   ============================================================================ */
+.skill-tools-line {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--navy-border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.skill-tools-line .tools-label {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--on-fire);
+}
+
+.story-intro-col .story-text + .story-text {
+  margin-top: 12px;
+}
+
+.identity-keywords-line {
+  margin-top: 14px;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--fire-mid);
 }
