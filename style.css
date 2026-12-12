@@ -1196,7 +1196,7 @@ max-width: 100%;
 
 @media (min-width: 920px) {
   .folder-tabs-bar {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     padding-right: 10px;
   }
@@ -1233,8 +1233,7 @@ max-width: 100%;
   .folder-tab[data-folder-tab="001"] { z-index: 5; }
   .folder-tab[data-folder-tab="002"] { z-index: 4; }
   .folder-tab[data-folder-tab="003"] { z-index: 3; }
-  .folder-tab[data-folder-tab="004"] { z-index: 2; }
-  .folder-tab[data-folder-tab="005"] { z-index: 1; margin-right: 0; }
+  .folder-tab[data-folder-tab="004"] { z-index: 2; margin-right: 0; }
 }
 
 /* Bảng 5 màu bìa cứng đậm đồng bộ giữa Tai bìa & Ruột giấy */
