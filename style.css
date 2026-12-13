@@ -470,7 +470,7 @@ img {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 22px 22px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--neu-edge);
   background-color: var(--bg-paper);
   box-shadow: var(--neu-raised);
