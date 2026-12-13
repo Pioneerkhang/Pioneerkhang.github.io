@@ -2336,3 +2336,7 @@ a.contact-row:hover {
   letter-spacing: 0.1em;
   color: var(--fire-mid);
 }
+/* V2.5.0: Đảm bảo độ tương phản chữ nút bảng Chứng chỉ trên nền xanh Blueprint */
+#certificates-section .btn-post-link:not(.is-pending) {
+  color: var(--ink-charcoal);
+}
